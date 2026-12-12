@@ -1,0 +1,1892 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ananya Chandraker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --ink:#0C0A12; --deck:#14111D; --deck-2:#1B1726; --line:#2A2438;
+  --text:#EEEAF6; --soft:#CFC8E4; --mute:#8E86A4; --faint:#5D5670;
+  --violet:#9B6BFF; --violet-hi:#C9B2FF; --violet-lo:#3A2A66;
+  --good:#8FE3BE; --warn:#F3C77A;
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter:clamp(16px, 4vw, 56px);
+  --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--display);font-size:17px;line-height:1.55;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--violet);color:var(--ink)}
+:focus-visible{outline:2px solid var(--violet-hi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb, var(--ink) 72%, transparent);border-bottom:1px solid color-mix(in srgb, var(--line) 60%, transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--violet);animation:beat var(--beat,1s) infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--violet) 70%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.nav ul{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--mute);font-size:14px;transition:color .2s}
+.nav ul a:hover{color:var(--text)}
+.nav .status{color:var(--mute);display:flex;align-items:center;gap:8px}
+.nav .status i{width:6px;height:6px;border-radius:50%;background:#6EE7A8;display:inline-block}
+@media (max-width:760px){.nav .status{display:none}.nav ul a{font-size:13px}}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(28px,4.5vw,56px) clamp(40px,6vw,72px);isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero .eyebrow{color:var(--mute);display:flex;flex-wrap:wrap;gap:10px 32px;margin-bottom:28px}
+.hero .eyebrow b{color:var(--violet-hi);font-weight:500}
+.hero .eyebrow .chip{padding:5px 14px;border:1px solid color-mix(in srgb,var(--violet) 45%,var(--line));border-radius:999px;color:var(--violet-hi);font-size:12px;letter-spacing:.02em;background:color-mix(in srgb,var(--violet) 10%,transparent)}
+.hero h1{margin:0;font-weight:750;font-size:clamp(44px,8.6vw,128px);line-height:.9;letter-spacing:-.045em;text-wrap:balance}
+.hero h1 .amp{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--violet);letter-spacing:0;padding-inline:.04em}
+.hero h1 span.line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 span.line > span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@media (min-width:900px){.hero h1 span.line > span{white-space:nowrap}}
+.hero h1 span.line:nth-child(2) > span{animation-delay:.08s}
+.hero .tag{font-family:var(--serif);font-style:italic;font-size:clamp(28px,4.4vw,60px);line-height:1;color:var(--violet-hi);margin:14px 0 0;animation:rise .9s .16s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(40%)}to{transform:none}}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:stretch;margin-top:clamp(36px,6vw,72px)}
+.hero-foot-text{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:20px}
+.hero-foot p{margin:0;max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;transition:opacity .5s, filter .5s}
+.hero-foot p em{font-style:normal;color:var(--violet-hi)}
+.readout{position:relative;justify-self:end;background:linear-gradient(165deg,color-mix(in srgb,var(--deck) 90%,transparent),color-mix(in srgb,var(--deck-2) 65%,transparent));border:1px solid color-mix(in srgb,var(--violet) 22%,var(--line));border-radius:18px;padding:18px 20px 20px;width:min(100%,340px);backdrop-filter:blur(8px);box-shadow:0 1px 0 color-mix(in srgb,var(--violet-hi) 10%,transparent) inset, 0 24px 60px -30px color-mix(in srgb,var(--violet) 55%,transparent);overflow:hidden}
+.readout::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 100% -10%,color-mix(in srgb,var(--violet) 16%,transparent),transparent 62%);pointer-events:none}
+.readout .live{position:relative;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-hi);margin-bottom:14px}
+.readout .live i{width:6px;height:6px;border-radius:50%;background:var(--violet);animation:beat var(--beat,1s) infinite}
+.readout .row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;color:var(--mute);padding-block:7px;border-bottom:1px dashed color-mix(in srgb,var(--line) 85%,transparent);font-variant-numeric:tabular-nums}
+.readout .row:last-of-type{border-bottom:0}
+.readout .row span{display:flex;align-items:center;gap:8px}
+.readout .row .dot{width:5px;height:5px;border-radius:50%;background:var(--faint);transition:background .3s,box-shadow .3s}
+.hero.load-high .readout .dot{background:var(--violet-hi);box-shadow:0 0 8px color-mix(in srgb,var(--violet) 80%,transparent)}
+.readout .row b{color:var(--text);font-weight:600}
+.readout .meter{position:relative;height:3px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);margin:-2px 0 7px;overflow:hidden}
+.readout .meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet-lo),var(--violet-hi));border-radius:999px;transition:width .25s}
+.readout .hint{position:relative;font-size:12.5px;color:var(--mute);margin:14px 0 0;line-height:1.5;padding-top:14px;border-top:1px solid var(--line)}
+.readout .state-high{color:var(--violet-hi)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;padding:13px 20px;border-radius:999px;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer;font-family:inherit;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{border-color:var(--violet);transform:translateY(-2px)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#0C0A12}
+.btn.primary:hover{background:var(--violet-hi);border-color:var(--violet-hi)}
+.btn svg{width:16px;height:16px}
+@media (max-width:760px){.hero-foot{grid-template-columns:1fr}.readout{justify-self:start}}
+
+.cv-menu{position:relative;display:inline-flex}
+.cv-menu summary{list-style:none;cursor:pointer}
+.cv-menu summary::-webkit-details-marker{display:none}
+.cv-menu[open] summary{border-color:var(--violet);color:var(--violet-hi)}
+.cv-menu .cv-menu-list{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:var(--deck);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:2px;z-index:20;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.cv-menu .cv-menu-list a,.cv-menu .cv-menu-list button.cv-dl{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;text-decoration:none;color:var(--text);font-size:14px;font-family:inherit;cursor:pointer;width:100%}
+.cv-menu .cv-menu-list a:hover,.cv-menu .cv-menu-list button.cv-dl:hover{background:var(--deck-2);color:var(--violet-hi)}
+.cv-menu .cv-menu-list a svg,.cv-menu .cv-menu-list button.cv-dl svg{width:15px;height:15px;flex:0 0 auto;color:var(--violet-hi)}
+.cv-menu .cv-menu-list .tag{margin-left:auto;color:var(--mute);font-size:10.5px}
+@media (max-width:620px){.cv-menu .cv-menu-list{left:auto;right:0}}
+
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--deck)}
+.ticker .track{display:flex;gap:40px;width:max-content;padding-block:14px;animation:tick 42s linear infinite}
+.ticker span{font-family:var(--mono);font-size:13px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:40px}
+.ticker span::after{content:"";width:5px;height:5px;background:var(--violet);border-radius:50%}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding-block:clamp(72px,11vw,140px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{margin:0;font-size:clamp(34px,5.4vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:700;text-wrap:balance;max-width:14ch}
+.sec-head h2 .serif{color:var(--violet-hi)}
+.sec-head p{margin:0;color:var(--mute);max-width:40ch}
+.label{color:var(--violet);margin-bottom:18px;display:block}
+.sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(64px,9vw,110px) 0 28px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sub-head-tight{margin-top:clamp(32px,4vw,48px)}
+.sub-head-side{margin:40px 0 16px;padding-bottom:0;border-bottom:none}
+.sub-head-side h3{font-size:22px}
+.sub-head h3{margin:0;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.03em;font-weight:650}
+.sub-head span{color:var(--mute)}
+
+/* hybrid reveal */
+.dual{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dual h2{margin:0 0 18px;font-size:clamp(32px,4.6vw,60px);line-height:.98;letter-spacing:-.04em;font-weight:700}
+.dual p{color:var(--mute);max-width:44ch;margin:0 0 14px}
+.dual p strong{color:var(--text);font-weight:600}
+.reveal{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--deck);aspect-ratio:4/3;max-width:100%;user-select:none}
+.reveal .pane{position:absolute;inset:0;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column}
+.pane-head{display:flex;justify-content:space-between;color:var(--faint);margin-bottom:14px}
+.pane.wire{background-color:var(--deck);background-image:radial-gradient(circle at 1px 1px, #2c2640 1px, transparent 0);background-size:18px 18px}
+.pane.code{background:#0F0D17;clip-path:inset(0 0 0 var(--split,50%))}
+.wf{flex:1;display:flex;align-items:center;justify-content:center}
+.wf-card{width:min(100%,300px);border:1.5px dashed #6B5E92;border-radius:14px;padding:16px;display:grid;gap:10px;position:relative}
+.wf-box{border:1.5px dashed #6B5E92;border-radius:8px;height:22px}
+.wf-box.img{height:74px;display:grid;place-items:center;color:#6B5E92;font-family:var(--mono);font-size:11px}
+.wf-box.w60{width:60%}
+.wf-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wf-seg span{border:1.5px solid var(--violet);border-radius:999px;height:30px;display:grid;place-items:center;color:var(--violet-hi);font-family:var(--mono);font-size:10px}
+.wf-seg span:nth-child(2){background:var(--violet-lo)}
+.wf-badges{display:flex;gap:6px}.wf-badges i{border:1.5px dashed #6B5E92;border-radius:6px;height:18px;width:52px}
+.note{position:absolute;font-family:var(--mono);font-size:10.5px;color:var(--violet-hi);background:var(--violet-lo);padding:3px 7px;border-radius:5px;white-space:nowrap}
+.note.n1{top:-12px;right:-8px}.note.n2{bottom:-12px;left:-10px}
+pre.snippet{margin:0;flex:1;font-family:var(--mono);font-size:clamp(10.5px,1.25vw,13px);line-height:1.7;color:var(--soft);white-space:pre;overflow:hidden}
+.k{color:#C9B2FF}.s{color:#9EE6C4}.c{color:#5D5670}.t{color:#F2A7D8}
+.handle{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:linear-gradient(180deg,transparent,var(--violet-hi),var(--violet),transparent);transform:translateX(-1px);pointer-events:none;box-shadow:0 0 16px 1px color-mix(in srgb,var(--violet) 65%,transparent)}
+.handle .trail{position:absolute;inset:0;background:var(--violet);opacity:.55;filter:blur(6px);animation:trail-pulse 2.4s ease-in-out infinite}
+@keyframes trail-pulse{0%,100%{opacity:.3;filter:blur(5px)}50%{opacity:.7;filter:blur(9px)}}
+.handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--violet);color:#0C0A12;display:grid;place-items:center;font-size:18px;box-shadow:0 0 0 6px color-mix(in srgb,var(--violet) 25%,transparent),0 0 24px 2px color-mix(in srgb,var(--violet) 55%,transparent);animation:handle-breathe 2.4s ease-in-out infinite}
+@keyframes handle-breathe{0%,100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--violet) 25%,transparent),0 0 24px 2px color-mix(in srgb,var(--violet) 55%,transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--violet) 18%,transparent),0 0 34px 6px color-mix(in srgb,var(--violet) 70%,transparent)}}
+@media (prefers-reduced-motion:reduce){.handle .trail,.handle::after{animation:none}}
+.reveal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.reveal-labels{display:flex;justify-content:space-between;margin-top:12px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.dual{grid-template-columns:1fr}}
+
+/* case rows */
+.case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,64px);border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.case:last-child{border-bottom:1px solid var(--line)}
+.case.flip .visual{order:2}
+.visual{position:relative;border-radius:20px;overflow:hidden;background:var(--deck);border:1px solid var(--line);aspect-ratio:5/4;max-width:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s}
+.case:hover .visual{border-color:var(--violet-lo)}
+.visual svg{width:100%;height:100%;display:block}
+.visual img{width:100%;height:100%;object-fit:cover;display:block}
+#cooki-vis{border:none;background:transparent}
+#cooki-vis img{object-fit:contain}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.hot{border-color:var(--violet);color:var(--violet-hi);background:color-mix(in srgb,var(--violet) 12%,transparent)}
+.case h3{margin:0 0 14px;font-size:clamp(28px,3.6vw,46px);line-height:1;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.case .lede{font-size:clamp(16px,1.4vw,18px);color:var(--soft);margin:0 0 22px;max-width:50ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 22px}
+.facts div{background:var(--ink);padding:12px 14px}
+.facts dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.facts dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.go{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--violet-hi)}
+.go i{width:34px;height:34px;border-radius:50%;border:1px solid var(--violet);display:grid;place-items:center;font-style:normal;transition:transform .3s, background .3s}
+.case:hover .go i,.feat:hover .go i{transform:translateX(4px);background:var(--violet);color:#0C0A12}
+@media (max-width:860px){.case{grid-template-columns:1fr}.case.flip .visual{order:0}}
+
+/* featured */
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ink);text-decoration:none;color:inherit;transition:border-color .3s, transform .4s}
+.feat:hover{border-color:var(--violet-lo);transform:translateY(-4px)}
+.feat .fv{aspect-ratio:4/3;background:var(--deck);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.feat .fv img{width:100%;height:100%;object-fit:contain;display:block;padding:22px;box-sizing:border-box}
+.feat .fv svg{width:100%;height:100%;display:block}
+.feat .fb{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.feat h4{margin:0;font-size:24px;letter-spacing:-.025em;font-weight:680}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+.feat .go{margin-top:auto;font-size:14px}
+.feat .go i{width:28px;height:28px}
+@media (max-width:960px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.feat-grid{grid-template-columns:1fr}}
+
+/* research */
+.r-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.r-card{border:1px solid var(--line);border-radius:18px;background:var(--ink);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;transition:border-color .3s}
+a.r-card:hover{border-color:var(--violet-lo)}
+.r-card .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.r-card h4{margin:0;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;font-weight:680;line-height:1.08;text-wrap:balance}
+.r-card p{margin:0;color:var(--soft);font-size:15.5px;max-width:60ch}
+.r-card .go{margin-top:auto;font-size:14px}
+.r-card:hover .go i{transform:translateX(4px);background:var(--violet);color:#0C0A12}
+.r-card .go i{width:28px;height:28px}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.st.pres{background:#16302A;color:var(--good)}
+.st.acc{background:#2A2440;color:var(--violet-hi)}
+.st.prog{color:var(--warn);border:1px dashed #6A5528}
+.st.svc{background:var(--deck-2);color:var(--mute)}
+.st.lit{background:var(--deck-2);color:var(--soft)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.metrics div{background:var(--deck);padding:14px}
+.metrics b{display:block;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--violet-hi);font-weight:650}
+.metrics span{font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.r-pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.service{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:14px;padding:16px 20px}
+.service b{font-weight:600}
+.service span{color:var(--mute);font-size:15px}
+@media (max-width:900px){.r-feature,.r-pair{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+
+/* small cards */
+.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mini{background:var(--ink);padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;transition:background .3s}
+.mini:hover{background:var(--deck)}
+.mini .mono{color:var(--faint)}
+.mini h4{margin:0;font-size:21px;letter-spacing:-.02em;font-weight:650}
+.mini p{margin:0;color:var(--mute);font-size:15px}
+.mini .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.mini .tools .chip{font-size:11px;padding:4px 8px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.stages span{height:34px;border-radius:6px;display:flex;align-items:end;padding:4px 6px;font-family:var(--mono);font-size:10px;color:#0C0A12}
+.mini-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.mini-trio figure{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--deck)}
+.mini-trio img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .4s}
+.mini:hover .mini-trio img{transform:scale(1.05)}
+.mini-trio figcaption{text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:5px 0 7px}
+@media (max-width:900px){.mini-grid{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.about .big{font-size:clamp(24px,2.8vw,36px);line-height:1.22;letter-spacing:-.02em;margin:0 0 24px;font-weight:450;text-wrap:pretty}
+.about .big .serif{color:var(--violet-hi)}
+.about p{color:var(--soft);max-width:56ch}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:s}
+@media (min-width:1100px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.steps li{border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:s}
+.steps li::before{content:"0" counter(s);font-family:var(--mono);font-size:11px;color:var(--violet)}
+.steps b{display:block;margin:6px 0 4px;font-size:17px}
+.steps span{color:var(--mute);font-size:14px;line-height:1.45;display:block}
+.stack{display:grid;gap:24px;align-content:start}
+.stack h4{margin:0 0 10px;color:var(--mute);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.stack .chip{font-size:12.5px;color:var(--text);padding:7px 12px}
+.stack .chip:hover{border-color:var(--violet);color:var(--violet-hi)}
+.edu{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.edu div{display:flex;flex-direction:column;gap:4px}
+.edu div:not(:last-child){padding-bottom:14px;border-bottom:1px solid var(--line)}
+.edu b{font-weight:600}
+.edu span{color:var(--mute);font-family:var(--mono);font-size:12px}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* skills helix */
+.skills-diagram-wrap{max-width:420px;margin-inline:0}
+.skills-diagram{width:100%;height:auto;display:block;overflow:visible}
+.sk-link{stroke:#332B49;stroke-width:1.2;fill:none;transition:stroke .4s, opacity .4s}
+.sk-node{fill:#1B1726;stroke:#6B5E92;stroke-width:1.4;transition:fill .3s, stroke .3s, r .3s}
+.sk-band-bg{fill:var(--violet);fill-opacity:.05;transition:fill-opacity .3s}
+.sk-divider{stroke:var(--line);stroke-width:1}
+.sk-signal{fill:var(--violet-hi);opacity:.85;filter:drop-shadow(0 0 4px var(--violet))}
+@media (prefers-reduced-motion:reduce){.sk-signal{display:none}}
+.sk-band-label{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;fill:var(--violet-hi);cursor:pointer;transition:fill .3s}
+.sk-label{font-family:var(--mono);font-size:11.5px;fill:var(--mute);transition:fill .3s, opacity .4s}
+.sk-group{transition:opacity .4s}
+.sk-group:hover .sk-label,.sk-group:focus-within .sk-label{fill:var(--text)}
+.sk-group:hover .sk-link,.sk-group:focus-within .sk-link{stroke:var(--violet)}
+.sk-group:hover .sk-node,.sk-group:focus-within .sk-node{fill:var(--violet);stroke:var(--violet-hi)}
+.sk-group:hover .sk-band-bg,.sk-group:focus-within .sk-band-bg{fill-opacity:.09}
+.sk-group:hover .sk-band-label,.sk-group:focus-within .sk-band-label{fill:var(--text)}
+.skills-diagram-wrap.active .sk-group{opacity:.2}
+.skills-diagram-wrap.active .sk-group[data-cat].is-active{opacity:1}
+.skills-diagram-wrap.active .sk-group.is-active .sk-label{fill:var(--text)}
+.skills-diagram-wrap.active .sk-group.is-active .sk-link{stroke:var(--violet)}
+.skills-diagram-wrap.active .sk-group.is-active .sk-node{fill:var(--violet);stroke:var(--violet-hi)}
+.skills-diagram-wrap.active .sk-group.is-active .sk-band-bg{fill-opacity:.12}
+.skills-diagram-wrap.active .sk-group.is-active .sk-band-label{fill:var(--violet)}
+.sk-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.sk-pill{font-family:var(--mono);font-size:12px;letter-spacing:.03em;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.sk-pill:hover{color:var(--text);border-color:var(--violet-lo)}
+.sk-pill.is-on{color:#0C0A12;background:var(--violet);border-color:var(--violet)}
+@media (max-width:620px){.sk-label{font-size:10px}}
+
+/* contact */
+.contact h2{margin:0;font-size:clamp(48px,10vw,150px);line-height:.88;letter-spacing:-.05em;font-weight:750}
+.contact h2 .serif{color:var(--violet);font-size:.92em}
+.mailbox{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:40px}
+.mail{font-family:var(--mono);font-size:clamp(14px,1.8vw,18px);padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--deck);user-select:all;overflow-wrap:anywhere}
+.copied{color:var(--good);font-family:var(--mono);font-size:12px;min-height:1em}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ===== detail pages ===== */
+.page{padding-block:clamp(28px,4vw,48px) clamp(40px,6vw,80px)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;margin-bottom:clamp(28px,5vw,56px)}
+.back:hover{color:var(--violet-hi)}
+.pg-head{max-width:980px}
+.pg-head .case-meta{margin-bottom:22px}
+.pg-head h1{margin:0 0 20px;font-size:clamp(40px,7vw,96px);line-height:.92;letter-spacing:-.045em;font-weight:750;text-wrap:balance}
+.pg-head h1 .serif{color:var(--violet-hi)}
+.pg-head .sum{font-size:clamp(18px,1.9vw,23px);line-height:1.45;color:var(--soft);max-width:60ch;margin:0}
+.pg-facts{margin-top:clamp(28px,4vw,44px)}
+.pg-visual{margin-block:clamp(32px,5vw,56px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--deck);aspect-ratio:16/8;max-width:100%}
+.pg-visual svg{width:100%;height:100%;display:block}
+.pg-visual img{width:100%;height:100%;object-fit:contain;display:block;background:var(--deck)}
+.pg-visual.auto-h{aspect-ratio:auto}
+.pg-visual.auto-h img{height:auto;object-fit:cover}
+.pg-head-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,44px);align-items:stretch;width:calc(100vw - 18px);position:relative;left:50%;margin-left:calc(-50vw + 9px);padding-left:var(--gutter)}
+.pg-head-split .pg-head{max-width:none;align-self:center}
+.pg-head-split .pg-visual{margin-block:0;border:none;background:transparent;border-radius:0;min-height:100%;display:flex;align-items:center;justify-content:center}
+.pg-head-split .pg-visual img{object-fit:contain;width:86%;height:86%;margin:auto;display:block;background:transparent}
+@media (max-width:860px){.pg-head-split{grid-template-columns:1fr;padding-left:0}.pg-head-split .pg-head{padding-inline:var(--gutter)}.pg-head-split .pg-visual{order:-1;aspect-ratio:4/3}.pg-head-split .pg-visual img{width:94%;height:94%}}
+.cast{display:flex;gap:28px;margin:22px 0 6px;flex-wrap:wrap;align-items:flex-end}
+.cast figure{margin:0;text-align:center;flex:0 0 auto}
+.cast img{display:block;max-height:220px;width:auto;margin:0 auto}
+.cast figcaption{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0 6px}
+.shots figure{margin:0;border-radius:22px;overflow:hidden;background:var(--ink)}
+.shots img{width:100%;display:block;max-height:460px;object-fit:contain;background:var(--ink)}
+.shots figcaption{padding:10px 14px 13px;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--mute)}
+.shots.plain figure{background:transparent;overflow:visible}
+.shots.plain img{max-height:none;margin:0 auto;display:block}
+.shots.plain figcaption{text-align:center;background:transparent}
+.shots.plain{align-items:start}
+.shots.plain .pair-stack{display:flex;flex-direction:column;gap:16px}
+@media (max-width:760px){.shots{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.phone-shot{width:min(100%,300px);margin:20px 0 6px;border-radius:0;overflow:visible}
+.phone-shot img{width:100%;display:block;height:auto;border-radius:28px}
+.phone-shot figcaption{padding:10px 2px 0;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--mute);text-align:center}
+.pg-sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,64px);padding-block:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.pg-sec h2{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);font-weight:500;padding-top:6px}
+.pg-sec .body{max-width:68ch}
+.pg-sec .body > p{margin:0 0 16px;color:var(--soft);font-size:17.5px;line-height:1.65}
+.pg-sec .body > p:last-child{margin-bottom:0}
+.pg-sec .body strong{color:var(--text);font-weight:600}
+.pg-sec ul.pts{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px}
+.pg-sec ul.pts li{position:relative;padding-left:22px;color:var(--soft);font-size:16.5px;line-height:1.55}
+.pg-sec ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--violet);transform:rotate(45deg)}
+.pg-sec ul.pts li b{color:var(--text);font-weight:600}
+.pg-sec-media{display:flex;flex-direction:column;align-items:center;gap:16px;align-self:start}
+.pg-sec-media h2{text-align:center}
+.pg-sec-media .phone-shot{margin:0}
+#p-aed .pg-sec-media .phone-shot img{border-radius:10px}
+#p-aed .pg-sec-media .phone-shot img{border-radius:10px}
+.shots-row{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px}
+.shots-row .phone-shot{margin:0;width:min(100%,200px)}
+@media (max-width:760px){.pg-sec-media{align-items:flex-start;flex-direction:row;flex-wrap:wrap;order:2}.pg-sec-media h2{text-align:left;width:100%}.pg-sec .body{order:1}}
+
+.compare-split{display:flex;align-items:stretch;gap:0;margin:26px 0 6px;background:transparent;border:none;border-radius:0;padding:0;position:relative}
+.compare-split .cs-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.compare-split .cs-item img{width:100%;max-width:300px;height:auto;border-radius:18px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.4));display:block}
+.compare-split .cs-item figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);font-weight:500}
+.compare-split .cs-item small{display:block;color:var(--mute);font-size:11px;font-weight:400;letter-spacing:.03em;margin-top:2px}
+.compare-split .cs-arrow{flex:0 0 auto;width:64px;display:flex;align-items:center;justify-content:center;color:var(--violet);font-size:22px;align-self:center}
+@media (max-width:700px){.compare-split{flex-direction:column;gap:18px}.compare-split .cs-arrow{transform:rotate(90deg);width:auto;padding:4px 0}}
+
+.collage{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,70px);grid-template-areas:"a a b b" "a a b b" "a a c d" "a a c d";gap:16px;margin:26px 0 6px}
+.collage figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.4);position:relative;background:var(--deck)}
+.collage figure img{width:100%;height:100%;object-fit:cover;display:block}
+.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.collage .cl-a{grid-area:a}
+.collage .cl-b{grid-area:b}
+.collage .cl-c{grid-area:c}
+.collage .cl-d{grid-area:d}
+@media (max-width:700px){.collage{grid-template-columns:1fr;grid-template-rows:repeat(4,180px);grid-template-areas:"a" "b" "c" "d"}.collage figure{transform:none!important}}
+.dash-shot{width:100%;margin:24px 0 8px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 42px rgba(0,0,0,.45);background:var(--deck)}
+.dash-shot.no-border{border:none;box-shadow:none;background:transparent}
+.trio{display:flex;gap:18px;margin:24px 0 8px;flex-wrap:wrap}
+.trio figure{flex:1 1 220px;margin:0;text-align:center}
+.trio img{width:100%;display:block}
+.trio figcaption{margin-top:8px;font-family:var(--mono);font-size:13px;letter-spacing:.03em;color:var(--mute)}
+.dash-shot img{width:100%;display:block}
+.dash-shot figcaption{padding:10px 16px;font-family:var(--mono);font-size:13px;letter-spacing:.03em;color:var(--mute);border-top:1px solid var(--line)}
+.dash-shot figcaption.plain{text-align:center;border-top:none;padding:8px 0 0}
+.triptych{display:flex;gap:14px;margin:22px 0 6px;flex-wrap:wrap}
+.triptych figure{flex:1 1 180px;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 32px rgba(0,0,0,.4)}
+.triptych img{width:100%;display:block}
+.triptych figcaption{padding:8px 12px;font-family:var(--mono);font-size:13px;letter-spacing:.03em;color:var(--mute);border-top:1px solid var(--line)}
+.icon-shot{width:100px;margin:20px 0 6px}
+.icon-shot img{width:100%;display:block;border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.icon-shot figcaption{margin-top:8px;font-family:var(--mono);font-size:13px;letter-spacing:.03em;color:var(--mute)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0 6px}
+.stat-row div{background:var(--ink);padding:20px 18px}
+.stat-row b{display:block;font-family:var(--mono);font-size:clamp(26px,3.6vw,36px);font-weight:600;color:var(--violet-hi);letter-spacing:-.01em}
+.stat-row span{display:block;margin-top:6px;color:var(--mute);font-size:13px;line-height:1.35}
+.pull{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.2vw,40px);line-height:1.15;color:var(--violet-hi);margin:8px 0 0;max-width:30ch}
+blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);background:var(--deck);border-radius:0 14px 14px 0;color:var(--text);font-size:18px;line-height:1.55}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:4px 0 16px}
+.cards3 > div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--ink)}
+.cards3 b{display:block;margin-bottom:6px;font-size:16px}
+.cards3 span{color:var(--mute);font-size:14.5px;line-height:1.5;display:block}
+.cards3 .mono{color:var(--violet);display:block;margin-bottom:8px;font-size:11px}
+.bars{display:grid;gap:12px;margin:6px 0 18px}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 58px;gap:14px;align-items:center;font-size:14.5px;color:var(--soft)}
+.bar .trk{height:10px;background:var(--deck-2);border-radius:999px;overflow:hidden}
+.bar .trk i{display:block;height:100%;background:linear-gradient(90deg,var(--violet-lo),var(--violet));border-radius:999px}
+.bar b{font-family:var(--mono);font-size:13px;color:var(--violet-hi);text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+@media (max-width:620px){.bar{grid-template-columns:1fr 52px}.bar .trk{grid-column:1/-1;grid-row:2}}
+.compare{display:grid;gap:14px;margin:6px 0 16px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--ink)}
+.compare .row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:14px;align-items:center;font-size:15px;color:var(--soft)}
+.compare .trk{height:26px;background:var(--deck-2);border-radius:8px;overflow:hidden}
+.compare .trk i{display:block;height:100%;border-radius:8px}
+.compare b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.compare .axis{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:14px;color:var(--faint)}
+.compare .axis div{display:flex;justify-content:space-between}
+@media (max-width:620px){.compare .row,.compare .axis{grid-template-columns:90px minmax(0,1fr) 46px;gap:10px;font-size:13.5px}}
+.versions{display:grid;gap:0}
+.ver{display:grid;gap:14px;border:none;background:transparent;border-radius:0;padding:32px 0;border-top:1px solid var(--line)}
+.ver:first-child{padding-top:0;border-top:none}
+.ver .dash-shot{border:none;box-shadow:0 18px 36px rgba(0,0,0,.4)}
+.ver h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em;font-weight:650}
+.ver p{margin:0 0 10px;color:var(--soft);font-size:16px}
+.ver ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
+.states div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--ink);display:flex;flex-direction:column;gap:8px}
+.states i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 18px currentColor}
+.states b{font-size:16px}
+.states span{color:var(--mute);font-size:14px}
+@media (max-width:620px){.states{grid-template-columns:1fr}.ver{gap:8px}}
+.callout{border:1px dashed #6A5528;background:color-mix(in srgb,#F3C77A 6%,transparent);border-radius:14px;padding:16px 18px;color:var(--soft);font-size:15.5px}
+.callout b{color:var(--warn)}
+.hrv-lock{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);margin:22px 0 6px}
+.hrv-lock img{width:100%;display:block}
+.hrv-lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:linear-gradient(180deg,rgba(12,10,18,.4),rgba(12,10,18,.7))}
+.hrv-lock-icon{width:38px;height:38px;color:var(--violet-hi)}
+.hrv-lock-overlay p{max-width:34ch;color:var(--text);font-size:16px;margin:0;font-weight:600}
+@media (max-width:620px){.hrv-lock-overlay{padding:20px}}
+.nextp{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px);padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit;background:var(--deck);transition:border-color .3s}
+.nextp:hover{border-color:var(--violet)}
+.nextp .mono{color:var(--mute)}
+.nextp b{display:block;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin-top:6px}
+@media (max-width:760px){.pg-sec{grid-template-columns:1fr;gap:12px}.pg-visual{aspect-ratio:4/3}}
+
+/* anims */
+.hud-panel{transition:opacity .7s, transform .7s;transform-box:fill-box;transform-origin:center}
+.hud.high .hud-extra{opacity:0;transform:scale(.85)}
+.route{stroke-dasharray:6 8;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-28}}
+.draw{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 3.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes draw{0%{stroke-dashoffset:640}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ping{transform-origin:center;transform-box:fill-box;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.orb-glow{transition:fill 1s}
+.floaty{animation:floaty 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+.scan{animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(96px)}}
+.blink{animation:blinkA 1.6s steps(2) infinite}
+@keyframes blinkA{50%{opacity:.25}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;border:1px solid var(--violet-hi);border-radius:50%;pointer-events:none;z-index:200;transition:width .25s,height .25s,background .25s,opacity .3s;opacity:0;mix-blend-mode:difference}
+.cur.on{opacity:1}
+.cur.big{width:64px;height:64px;background:color-mix(in srgb,var(--violet) 25%,transparent)}
+@media (hover:none){.cur{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .draw{stroke-dashoffset:0}
+}
+</style>
+
+<div class="cur" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="pulse" aria-hidden="true"></span>Ananya Chandraker</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span class="status mono"><i></i>Open to roles · Dublin</span>
+  </div>
+</nav>
+
+<main id="home">
+<header class="hero" id="top">
+  <canvas id="bio" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow mono dim"><span>MSc HCI, UCD · BTech IT</span></div>
+    <h1><span class="line"><span>Product Designer</span></span><span class="line"><span><span class="amp">&amp;</span>UX Researcher</span></span></h1>
+    <p class="tag">who designs with code.</p>
+    <div class="hero-foot">
+      <div class="hero-foot-text">
+        <p class="dim">I'm a Product Designer and UX Researcher with an <em>MR/XR lean</em>. My current research is a physiologically adaptive mixed reality project, currently under conference review, alongside the product, service and research work below. I'm looking for roles where research and craft both matter.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#work">See the work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn dim" href="#contact">Get in touch</a>
+          <details class="cv-menu">
+            <summary class="btn dim">Download CV <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13h10"/></svg></summary>
+            <div class="cv-menu-list">
+              <button type="button" class="cv-dl" data-cv="design"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6l2 2v10H4z"/><path d="M10 2v2h2"/></svg>Design CV<span class="mono tag">PDF</span></button>
+              <button type="button" class="cv-dl" data-cv="research"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6l2 2v10H4z"/><path d="M10 2v2h2"/></svg>Research CV<span class="mono tag">PDF</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <aside class="readout" aria-live="polite">
+        <div class="live"><i aria-hidden="true"></i>Live readout</div>
+        <div class="row"><span><i class="dot" aria-hidden="true"></i>SIGNAL</span><b id="r-pace">0.00</b></div>
+        <div class="meter"><i id="r-meter"></i></div>
+        <div class="row"><span><i class="dot" aria-hidden="true"></i>LOAD</span><b id="r-state">calm</b></div>
+        <div class="row"><span><i class="dot" aria-hidden="true"></i>UI DENSITY</span><b id="r-ui">full</b></div>
+        <p class="hint">Move fast across the page. This header reads your pace and simplifies itself under load, the same idea as my adaptive mixed reality research.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap dual">
+    <div>
+      <span class="label mono">The hybrid</span>
+      <h2>Same idea, <span class="serif" style="color:var(--violet-hi)">two languages.</span></h2>
+      <p>A BTech in Information Technology taught me how things are built. A master's in Human-Computer Interaction taught me why people struggle with them.</p>
+      <p><strong>So I hand off designs engineers can trust</strong>, and prototypes real enough to test with real people. Drag the handle, or just watch, to see one interface component in both.</p>
+    </div>
+    <div>
+      <div class="reveal" id="reveal">
+        <div class="pane wire">
+          <div class="pane-head mono"><span>component.fig</span><span>hi-fi</span></div>
+          <div class="wf">
+            <div class="wf-card">
+              <span class="note n1">primary metric · live</span>
+              <div class="wf-box img">MEDIA</div>
+              <div class="wf-box"></div>
+              <div class="wf-badges"><i></i><i></i><i></i></div>
+              <div class="wf-seg"><span>LIGHT</span><span>STANDARD</span><span>RICH</span></div>
+              <span class="note n2">variant = context signal</span>
+            </div>
+          </div>
+        </div>
+        <div class="pane code">
+          <div class="pane-head mono"><span>Card.tsx</span><span>built</span></div>
+<pre class="snippet"><span class="c">// one component, reads the context, adapts</span>
+<span class="k">export function</span> <span class="t">Card</span>({ item }) {
+  <span class="k">const</span> [variant, setVariant] = useState(<span class="s">"standard"</span>);
+  <span class="k">const</span> v = item.variants[variant];
+  <span class="k">return</span> (
+    &lt;<span class="t">Frame</span>&gt;
+      &lt;<span class="t">Metric</span> value={v.value} /&gt;
+      &lt;<span class="t">Badges</span> tags={v.tags} /&gt;
+      &lt;<span class="t">VariantSwitch</span> value={variant}
+        options={[<span class="s">"light"</span>,<span class="s">"standard"</span>,<span class="s">"rich"</span>]}
+        onChange={setVariant} /&gt;
+    &lt;/<span class="t">Frame</span>&gt;
+  );
+}</pre>
+        </div>
+        <div class="handle" aria-hidden="true"><i class="trail" aria-hidden="true"></i></div>
+        <label for="dc-range" class="sr">Reveal code versus design</label>
+        <input type="range" id="dc-range" min="0" max="100" value="50">
+      </div>
+      <div class="reveal-labels mono"><span>← Design</span><span>Code →</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Case <span class="serif">studies</span></h2>
+    </div>
+
+    <div>
+    <a class="case flip" href="#hrv">
+      <div class="visual">
+        <svg viewBox="0 0 500 400" role="img" aria-label="Mixed reality headset view of an adaptive interface that simplifies itself under cognitive load">
+          <defs>
+            <radialGradient id="hrv-bg" cx="50%" cy="28%" r="80%"><stop offset="0" stop-color="#2A2140"/><stop offset="1" stop-color="#0D0B14"/></radialGradient>
+            <clipPath id="hrv-lens"><rect x="40" y="70" width="420" height="200" rx="100"/></clipPath>
+            <filter id="hrv-card-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".5"/></filter>
+          </defs>
+          <rect width="500" height="400" fill="#14111D"/>
+          <rect width="500" height="400" fill="url(#hrv-bg)"/>
+          <g filter="url(#hrv-card-shadow)"><rect x="40" y="70" width="420" height="200" rx="100" fill="#171220" stroke="#3A2A66" stroke-width="2"/></g>
+          <rect x="54" y="84" width="392" height="172" rx="86" fill="none" stroke="#443A5E" opacity=".5"/>
+          <g clip-path="url(#hrv-lens)">
+            <g opacity=".5"><circle cx="130" cy="130" r="50" fill="#9B6BFF" fill-opacity=".1"/><circle cx="380" cy="210" r="60" fill="#C9B2FF" fill-opacity=".08"/></g>
+            <g font-family="JetBrains Mono, monospace" font-size="9.5">
+              <circle cx="172" cy="98" r="2.6" fill="#8FE3BE" class="ping"/>
+              <text x="181" y="102" fill="#8E86A4" font-size="7.5" letter-spacing=".5">TASK · STEP 1</text>
+              <g class="floaty"><rect x="165" y="114" width="170" height="21" rx="7" fill="#9B6BFF"/><text x="174" y="128.5" fill="#0C0A12" font-weight="600">Step one</text></g>
+              <g class="floaty"><rect x="165" y="140" width="170" height="21" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="174" y="154.5" fill="#CFC8E4">Step two</text></g>
+              <g class="floaty"><rect x="165" y="166" width="170" height="21" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="174" y="180.5" fill="#8E86A4">Step three</text></g>
+              <g class="floaty"><rect x="165" y="192" width="170" height="21" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="174" y="206" fill="#8E86A4" font-size="8">Step four</text></g>
+              <g class="floaty"><rect x="165" y="218" width="170" height="21" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="174" y="232.5" fill="#8E86A4">Step five</text></g>
+            </g>
+          </g>
+          <g transform="translate(70,300)">
+            <rect x="-14" y="-14" width="150" height="56" rx="12" fill="#0C0A12" fill-opacity=".85" stroke="#3A2A66"/>
+            <polyline class="draw" points="0 14 14 14 20 0 28 28 36 -6 44 14 60 14 70 6 80 14 120 14" fill="none" stroke="#9B6BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1"><text x="70" y="356" fill="#8E86A4">ADAPTIVE INTERFACE</text><rect x="290" y="330" width="170" height="42" rx="10" fill="#0C0A12" fill-opacity=".9" stroke="#3A2A66"/><text x="304" y="349" fill="#C9B2FF">SIMPLIFIES UNDER LOAD</text><text x="304" y="363" fill="#8E86A4">DETAILS EMBARGOED</text></g>
+        </svg>
+      </div>
+      <div>
+        <div class="case-meta"><span class="chip hot">Mixed reality · Research</span><span class="chip">UCD Virtual Reality Lab</span><span class="chip">Under review · CHI 2027</span></div>
+        <h3>An MR interface that adapts to you</h3>
+        <p class="lede">A physiologically adaptive mixed reality interface, under conference review. Details are embargoed until that process is finished.</p>
+        <span class="go">Details on request <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="case" href="#aed">
+      <div class="visual">
+        <svg viewBox="0 0 500 400" role="img" aria-label="Floor plan with signage and floor arrows guiding to a defibrillator cabinet">
+          <defs>
+            <linearGradient id="aed-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17131F"/><stop offset="1" stop-color="#0F0C16"/></linearGradient>
+            <linearGradient id="aed-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231C33"/><stop offset="1" stop-color="#1A1526"/></linearGradient>
+            <radialGradient id="aed-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9B6BFF" stop-opacity=".55"/><stop offset="1" stop-color="#9B6BFF" stop-opacity="0"/></radialGradient>
+            <filter id="aed-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <rect width="500" height="400" fill="url(#aed-floor)"/>
+          <g fill="none" stroke="#241E33" stroke-width="1"><path d="M0 50H500M0 100H500M0 150H500M0 200H500M0 250H500M0 300H500M0 350H500M50 0V400M100 0V400M150 0V400M200 0V400M250 0V400M300 0V400M350 0V400M400 0V400M450 0V400"/></g>
+          <g fill="url(#aed-room)" stroke="#332B49"><rect x="60" y="60" width="130" height="80" rx="10"/><rect x="220" y="50" width="90" height="120" rx="10"/><rect x="340" y="70" width="110" height="70" rx="10"/><rect x="70" y="190" width="90" height="120" rx="10"/><rect x="200" y="220" width="140" height="70" rx="10"/><rect x="370" y="180" width="80" height="140" rx="10"/></g>
+          <g stroke="#211C2E" stroke-width="1" opacity=".6"><path d="M60 60 L82 78 M190 60 L168 78"/></g>
+          <ellipse cx="260" cy="175" rx="150" ry="60" fill="url(#aed-glow)" filter="url(#aed-blur)" opacity=".5"/>
+          <path d="M110 350 L110 170 L200 170 L200 190 L355 190 L355 160 L410 160" fill="none" stroke="#0C0A12" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+          <path class="draw" d="M110 350 L110 170 L200 170 L200 190 L355 190 L355 160 L410 160" fill="none" stroke="#9B6BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M110 350 L110 170 L200 170 L200 190 L355 190 L355 160 L410 160" fill="none" stroke="#C9B2FF" stroke-opacity=".3" stroke-width="1.5" class="route"/>
+          <g fill="#C9B2FF" class="blink"><path d="M104 300 l6 -10 l6 10z"/><path d="M104 240 l6 -10 l6 10z"/><path d="M150 164 l10 6 l-10 6z"/><path d="M280 184 l10 6 l-10 6z"/></g>
+          <g transform="translate(110 350)"><ellipse cx="0" cy="10" rx="14" ry="4" fill="#000" opacity=".35"/><circle r="7" fill="#EEEAF6"/><circle r="7" fill="#EEEAF6" class="ping"/><rect x="-4" y="6" width="8" height="16" rx="4" fill="#EEEAF6"/></g>
+          <g transform="translate(410 160)">
+            <ellipse cy="30" rx="26" ry="7" fill="#000" opacity=".4"/>
+            <circle r="24" fill="#9B6BFF" class="ping" fill-opacity=".45"/>
+            <rect x="-19" y="-24" width="38" height="48" rx="8" fill="#1B1726" stroke="#9B6BFF" stroke-width="1.5"/>
+            <circle r="16" fill="#9B6BFF"/><path d="M0 7 C-9 0 -9 -7 -4 -8 C-2 -8.5 -0.5 -7 0 -5.5 C0.5 -7 2 -8.5 4 -8 C9 -7 9 0 0 7Z" fill="#0C0A12"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1"><text x="126" y="356" fill="#8E86A4">COLLAPSE</text><rect x="290" y="330" width="170" height="42" rx="10" fill="#0C0A12" fill-opacity=".9" stroke="#3A2A66"/><text x="304" y="349" fill="#C9B2FF">AED FOUND · 1:36</text><text x="304" y="363" fill="#8E86A4">VS 2:10 WITHOUT SYSTEM</text></g>
+        </svg>
+      </div>
+      <div>
+        <div class="case-meta"><span class="chip hot">Service &amp; environmental design</span><span class="chip">UCD General Practice</span><span class="chip">May–Aug 2026</span></div>
+        <h3>Getting bystanders to a defibrillator, fast</h3>
+        <p class="lede">An environmental wayfinding system that helps bystanders find and use an AED during cardiac arrest, designed with UCD General Practice. It cut location time nearly in half in usability testing.</p>
+        <dl class="facts"><div><dt>Time to AED</dt><dd>1:36 vs 2:10</dd></div><div><dt>My concepts</dt><dd>3 of 5</dd></div><div><dt>Research</dt><dd>3 interviews · 13 surveys</dd></div></dl>
+        <span class="go">Read case study <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="case flip" href="#cooki">
+      <div class="visual" id="cooki-vis">
+        <img src="/_blob/6c955cab65d0e5e2d685aa56e9638025" alt="Three hi-fi Cooki screens: the home feed, the app's splash screen, and the ingredient-based recipe creator" loading="lazy">
+      </div>
+      <div>
+        <div class="case-meta"><span class="chip hot">Product design · Mobile</span><span class="chip">CHI Student Design Competition</span><span class="chip">Sept–Dec 2025</span></div>
+        <h3>Cooki: meal decisions for tired students</h3>
+        <p class="lede">A constraint-first meal decision tool for students in shared kitchens, grounded in a 37-person survey, a diary study and a competitive analysis of three existing apps.</p>
+        <dl class="facts"><div><dt>Survey</dt><dd>37 respondents</dd></div><div><dt>Tested with</dt><dd>6 students</dd></div><div><dt>Key idea</dt><dd>3 cooking modes</dd></div></dl>
+        <span class="go">Read case study <i>→</i></span>
+      </div>
+    </a>
+
+    <a class="case" href="#heuristic">
+      <div class="visual">
+        <svg viewBox="0 0 500 400" role="img" aria-label="Dashboard showing heuristic findings, an impact versus effort matrix and before and after validation">
+          <defs>
+            <linearGradient id="hv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#100D18"/><stop offset="1" stop-color="#0A0810"/></linearGradient>
+            <filter id="hv-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".5"/></filter>
+          </defs>
+          <g transform="translate(-11.4,0) scale(1.0455,1)">
+          <g transform="translate(0,-14)">
+          <g filter="url(#hv-shadow)">
+          <rect x="30" y="34" width="440" height="26" rx="14" fill="#1B1726"/>
+          <rect x="30" y="48" width="440" height="12" fill="#1B1726"/>
+          <circle cx="46" cy="47" r="4" fill="#5A1F2E"/><circle cx="60" cy="47" r="4" fill="#4A3A1C"/><circle cx="74" cy="47" r="4" fill="#1F3A2C"/>
+          <rect x="190" y="41" width="140" height="12" rx="6" fill="#241C33"/>
+          </g>
+          </g>
+          <g transform="translate(0,2)" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing=".8">
+            <rect x="46" y="76" width="54" height="22" rx="6" fill="#1B1726" id="hv-t1"/><text x="61" y="91" fill="#C9B2FF">V1</text>
+            <rect x="106" y="76" width="54" height="22" rx="6" fill="#1B1726" id="hv-t2"/><text x="121" y="91" fill="#C9B2FF">V2</text>
+            <rect x="166" y="76" width="54" height="22" rx="6" fill="#1B1726" id="hv-t3"/><text x="181" y="91" fill="#C9B2FF">V3</text>
+            <circle cx="372" cy="87" r="3" fill="#8FE3BE" class="ping"/><circle cx="372" cy="87" r="3" fill="#8FE3BE"/><text x="454" y="91" text-anchor="end" fill="#5D5670" id="hv-title">ANALYSE</text>
+          </g>
+          <g id="hv-1" font-family="JetBrains Mono, monospace" font-size="10">
+            <g transform="translate(0,20)"><rect x="46" y="112" width="408" height="38" rx="8" fill="#241A38" stroke="#6B4FBF" stroke-opacity=".55"/><rect x="58" y="124" width="54" height="14" rx="4" fill="#C23B52"/><text x="64" y="135" fill="#FFE2E7" font-size="8.5">SEV 4</text><text x="124" y="135" fill="#F2EEFC" font-weight="600">#1 Visibility of system status</text><circle cx="428" cy="131" r="3" fill="#FF8FA3" class="ping"/><circle cx="428" cy="131" r="3" fill="#FF8FA3"/></g>
+            <g transform="translate(0,48)"><rect x="46" y="154" width="408" height="38" rx="8" fill="#14111D"/><rect x="58" y="166" width="54" height="14" rx="4" fill="#4A3A1C"/><text x="64" y="177" fill="#F3C77A" font-size="8.5">SEV 3</text><text x="124" y="177" fill="#CFC8E4">#5 Error prevention</text></g>
+            <g transform="translate(0,76)"><rect x="46" y="196" width="408" height="38" rx="8" fill="#14111D"/><rect x="58" y="208" width="54" height="14" rx="4" fill="#4A3A1C"/><text x="64" y="219" fill="#F3C77A" font-size="8.5">SEV 3</text><text x="124" y="219" fill="#CFC8E4">#4 Consistency and standards</text></g>
+            <g transform="translate(0,104)"><rect x="46" y="238" width="408" height="38" rx="8" fill="#14111D"/><rect x="58" y="250" width="54" height="14" rx="4" fill="#2A2440"/><text x="64" y="261" fill="#C9B2FF" font-size="8.5">SEV 2</text><text x="124" y="261" fill="#CFC8E4">#8 Aesthetic and minimalist design</text></g>
+          </g>
+          <g id="hv-2" opacity="0">
+            <line x1="250" y1="112" x2="250" y2="330" stroke="#2A2438"/><line x1="60" y1="222" x2="440" y2="222" stroke="#2A2438"/>
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#5D5670"><text x="64" y="126">HIGH IMPACT · LOW EFFORT</text><text x="436" y="126" text-anchor="end">BIG BETS</text><text x="64" y="322">FILL-INS</text><text x="436" y="322" text-anchor="end">DEPRIORITISE</text></g>
+            <circle cx="130" cy="160" r="11" fill="#9B6BFF"/><circle cx="175" cy="190" r="8" fill="#9B6BFF"/><circle cx="320" cy="150" r="9" fill="#C9B2FF" fill-opacity=".7"/><circle cx="150" cy="268" r="6" fill="#6B5E92"/><circle cx="360" cy="278" r="6" fill="#3A2A66"/>
+          </g>
+          <g id="hv-3" opacity="0" font-family="JetBrains Mono, monospace" font-size="10">
+            <text x="60" y="128" fill="#5D5670">BEFORE → AFTER</text>
+            <rect x="60" y="140" width="170" height="10" rx="5" fill="#2A2438"/><rect x="60" y="140" width="96" height="10" rx="5" fill="#6B5E92"/><rect x="60" y="158" width="170" height="10" rx="5" fill="#2A2438"/><rect x="60" y="158" width="148" height="10" rx="5" fill="#9B6BFF"/>
+            <rect x="260" y="132" width="180" height="42" rx="8" fill="#16302A"/><text x="274" y="158" fill="#8FE3BE">IMPROVED · FIX #1</text>
+            <rect x="260" y="182" width="180" height="42" rx="8" fill="#3A301C"/><text x="274" y="208" fill="#F3C77A">PARTIAL · FIX #5</text>
+            <rect x="260" y="232" width="180" height="42" rx="8" fill="#1B1726"/><text x="274" y="258" fill="#8E86A4">NO IMPACT · FIX #8</text>
+            <polyline points="60,308 100,298 140,302 180,280 220,268" fill="none" stroke="#9B6BFF" stroke-width="2"/>
+            <text x="60" y="326" fill="#5D5670">KPI TREND</text>
+          </g>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="case-meta"><span class="chip hot">AI tool · Independent</span><span class="chip">Mar 2026–present</span></div>
+        <h3>An AI heuristic evaluator that checks its own advice</h3>
+        <p class="lede">Scrapes a site, evaluates it against Nielsen's heuristics, then goes further: it prioritises fixes and tracks whether they actually worked.</p>
+        <dl class="facts"><div><dt>Built with</dt><dd>Lovable · Firecrawl</dd></div><div><dt>Security</dt><dd>Row-level isolation</dd></div></dl>
+        <span class="go">Read case study <i>→</i></span>
+        <span class="go" style="margin-top:8px" onclick="event.stopPropagation();event.preventDefault();window.open('https://ux-heuristic-evaluation.lovable.app/','_blank','noopener')">Live demo <i>↗</i></span>
+      </div>
+    </a>
+    </div>
+
+    <div class="sub-head"><h3>Featured projects</h3><span class="mono">Hackathons &amp; sprints</span></div>
+    <div class="feat-grid">
+      <a class="feat" href="#carerhythm">
+        <div class="fv">
+          <svg viewBox="0 0 400 300" role="img" aria-label="CareRhythm ambient light device on a shelf">
+            <defs>
+              <linearGradient id="cr-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1524"/><stop offset="1" stop-color="#120E1A"/></linearGradient>
+              <linearGradient id="cr-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2440"/><stop offset="1" stop-color="#221A32"/></linearGradient>
+              <radialGradient id="cr-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3C77A" stop-opacity=".5"/><stop offset="1" stop-color="#F3C77A" stop-opacity="0"/></radialGradient>
+              <filter id="cr-blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+              <radialGradient id="cr-body" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#2A2238"/><stop offset="1" stop-color="#171220"/></radialGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#cr-wall)"/>
+            <circle cx="200" cy="166" r="130" class="orb-glow cr-glow" fill="url(#cr-halo)" filter="url(#cr-blur)"/>
+            <ellipse cx="200" cy="222" rx="130" ry="10" fill="#000" opacity=".3"/>
+            <rect x="70" y="212" width="260" height="12" rx="4" fill="url(#cr-wood)" stroke="#3A2A66"/>
+            <path d="M200 130 Q238 133 240 164 Q241 189 230 200 Q220 207 200 207 Q180 207 170 200 Q159 189 160 164 Q162 133 200 130 Z" fill="url(#cr-body)" stroke="#3A2A66" stroke-width="1.5"/>
+            <path d="M172 142 Q200 129 228 142" fill="none" stroke="#40355A" stroke-width="1" opacity=".5"/>
+            <rect x="146" y="158" width="20" height="9" rx="4.5" fill="url(#cr-body)" stroke="#3A2A66" stroke-width="1"/>
+            <circle cx="144" cy="162.5" r="7" fill="#0F0C16" stroke="#3A2A66" stroke-width="1"/>
+            <circle cx="144" cy="162.5" r="2.5" fill="#40355A"/>
+            <rect x="178" y="148" width="44" height="32" rx="8" class="orb-glow cr-core" fill="#F3C77A" stroke="#C98F4A" stroke-width="1.5"/>
+            <ellipse cx="190" cy="158" rx="7" ry="5" fill="#FFE9BE" opacity=".55"/>
+            <text x="20" y="282" fill="#5D5670" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" class="cr-lbl">RHYTHMS ARE HEALTHY</text>
+          </svg>
+        </div>
+        <div class="fb"><span class="chip hot" style="align-self:flex-start">Runner-up · Most Innovative Idea</span><h4>CareRhythm</h4><p>An ambient device that reflects the health of your care rhythms through light. A mirror, not a monitor.</p><span class="go">Read more <i>→</i></span></div>
+      </a>
+      <a class="feat" href="#medpassport">
+        <div class="fv">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Scannable medical travel card being scanned">
+            <defs>
+              <linearGradient id="mp-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241C3A"/><stop offset=".5" stop-color="#1B1726"/><stop offset="1" stop-color="#150F22"/></linearGradient>
+              <linearGradient id="mp-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B2FF" stop-opacity=".22"/><stop offset=".4" stop-color="#C9B2FF" stop-opacity="0"/></linearGradient>
+              <linearGradient id="mp-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3C77A"/><stop offset="1" stop-color="#C98F4A"/></linearGradient>
+              <filter id="mp-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter>
+            </defs>
+            <rect width="400" height="300" fill="#14111D"/>
+            <circle cx="290" cy="90" r="140" fill="#9B6BFF" fill-opacity=".06"/>
+            <g class="floaty">
+            <g filter="url(#mp-shadow)"><rect x="88" y="62" width="224" height="146" rx="18" fill="url(#mp-card)" stroke="#3A2A66"/><path d="M88 80 L312 62 V90 L88 108Z" fill="url(#mp-sheen)"/></g>
+            <rect x="108" y="82" width="30" height="22" rx="4" fill="url(#mp-chip)"/>
+            <text x="146" y="98" fill="#C9B2FF" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">MEDICAL PASSPORT</text>
+            <rect x="108" y="116" width="90" height="8" rx="4" fill="#6B5E92"/><rect x="108" y="132" width="64" height="8" rx="4" fill="#3A2A66"/><rect x="108" y="148" width="76" height="8" rx="4" fill="#3A2A66"/>
+            <text x="108" y="196" fill="#8FE3BE" font-family="JetBrains Mono, monospace" font-size="8.5">● FHIR · HL7 VERIFIED</text>
+            <g fill="#C9B2FF"><rect x="230" y="112" width="60" height="60" rx="4" fill="#EEEAF6"/><rect x="236" y="118" width="14" height="14" fill="#0C0A12"/><rect x="270" y="118" width="14" height="14" fill="#0C0A12"/><rect x="236" y="152" width="14" height="14" fill="#0C0A12"/><rect x="256" y="136" width="8" height="8" fill="#0C0A12"/><rect x="270" y="152" width="6" height="6" fill="#0C0A12"/><rect x="278" y="160" width="6" height="6" fill="#0C0A12"/></g>
+            <rect x="224" y="106" width="72" height="3" fill="#9B6BFF" class="scan" style="transform-box:view-box"/>
+            <rect x="224" y="106" width="72" height="14" fill="#9B6BFF" opacity=".12" class="scan" style="transform-box:view-box"/>
+            </g>
+            <text x="20" y="282" fill="#5D5670" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">SCAN AND TREAT</text>
+          </svg>
+        </div>
+        <div class="fb"><span class="chip" style="align-self:flex-start">AdvanceHealth · 24 hours</span><h4>Medical Passport</h4><p>A scannable travel card that lets dialysis patients carry verified medical records across borders.</p><span class="go">Read more <i>→</i></span></div>
+      </a>
+      <a class="feat" href="#giveagold">
+        <div class="fv">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Cinema screen showing a rainbow road, viewed over silhouetted heads in the audience">
+            <defs>
+              <radialGradient id="gg-bloom" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#F3C77A" stop-opacity=".35"/><stop offset="1" stop-color="#F3C77A" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gg-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120E1C"/><stop offset="1" stop-color="#0A0810"/></linearGradient>
+              <radialGradient id="gg-vig" cx="50%" cy="40%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+              <filter id="gg-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+            <rect width="400" height="300" fill="#0E0B15"/>
+            <rect x="46" y="38" width="308" height="170" rx="6" fill="url(#gg-bloom)" filter="url(#gg-blur)"/>
+            <rect x="50" y="44" width="300" height="158" rx="4" fill="url(#gg-screen)" stroke="#3A2A66"/>
+            <g fill="none" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M90 196 Q200 44 310 196" stroke="#FF8FA3"/><path d="M104 196 Q200 64 296 196" stroke="#F3C77A"/><path d="M118 196 Q200 84 282 196" stroke="#8FE3BE"/><path d="M132 196 Q200 104 268 196" stroke="#9B6BFF"/></g>
+            <circle cx="200" cy="178" r="11" fill="#F3C77A"/><text x="200" y="182" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="#0C0A12">€</text>
+            <rect width="400" height="300" fill="url(#gg-vig)"/>
+            <g fill="#0C0A12"><ellipse cx="70" cy="272" rx="34" ry="30"/><ellipse cx="130" cy="280" rx="30" ry="26"/><ellipse cx="200" cy="286" rx="32" ry="24"/><ellipse cx="270" cy="278" rx="30" ry="27"/><ellipse cx="335" cy="270" rx="32" ry="29"/></g>
+            <text x="20" y="20" fill="#8E86A4" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">TEAM 13 · GIVE(A)GO</text>
+            <text x="20" y="292" fill="#8E86A4" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">SCREENED · THE SAVOY, DUBLIN</text>
+          </svg>
+        </div>
+        <div class="fb"><span class="chip" style="align-self:flex-start">AI Filmmaking Hackathon · 48 hours</span><h4>Give (A) Gold</h4><p>An AI short film about Dublin rent, a leprechaun and greed. I led creative direction and prompt engineering.</p><span class="go">Read more <i>→</i></span></div>
+      </a>
+    </div>
+
+    <div class="sub-head"><h3>Other work</h3><span class="mono">Smaller builds &amp; campaigns</span></div>
+    <div class="mini-grid">
+      <a class="mini" href="#beyond1life" style="text-decoration:none;color:inherit"><span class="mono">Web platform · BTech</span><h4>Beyond 1 Life</h4><p>An open-source blood and organ donation system that matches donors to patients and coordinates scheduling, transport and storage across organisations.</p><div class="tools"><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div></a>
+      <a class="mini" href="#lensstudio" style="text-decoration:none;color:inherit"><span class="mono">AR · Documentation</span><h4>Lens Studio Beginners' Guide</h4><p>A from-scratch Notion guide to building Snapchat AR lenses, written while building my own published lens: the Headspin Tiara.</p><div class="tools"><span class="chip">Lens Studio</span><span class="chip">AR</span><span class="chip">Notion</span></div></a>
+      <div class="mini"><span class="mono">Visual campaign</span><h4>Sexual Harassment Awareness</h4><p>A three-part visual narrative using colour psychology and abstract portraiture to show trauma's lasting impact.</p><div class="mini-trio" aria-label="Before, during, after"><figure><img src="/_blob/05cc0ff7df14484498741fa329118c70" alt="Before: a half-shadowed abstract portrait in cool blue and warm pink tones, eyes closed, a hand resting against the face"><figcaption>Before</figcaption></figure><figure><img src="/_blob/b5b47fbf2381155b78b4d9e2ee56710b" alt="During: a fragmented abstract portrait in clashing teal, coral and yellow, overwhelmed by a looming hand"><figcaption>During</figcaption></figure><figure><img src="/_blob/beef2356791e896f1be47c810e384c14" alt="After: a direct forward-facing portrait in muted, fractured colour patches, eyes open and steady"><figcaption>After</figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="research" style="background:linear-gradient(180deg,var(--ink),var(--deck) 25%,var(--deck) 75%,var(--ink))">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Research &amp; <span class="serif">publications</span></h2>
+      <p>From physiological computing to platform audits: peer-reviewed work and research-led projects.</p>
+    </div>
+
+    <div class="r-feature" style="margin-bottom:18px">
+      <a class="r-card" href="#hrv">
+        <div class="top"><span class="mono" style="color:var(--violet)">UCD VR Lab · 2025–present</span><span class="st prog">Under review · CHI 2027</span></div>
+        <h4>An MR interface that adapts itself under load</h4>
+        <p>A physiologically adaptive mixed reality interface, under conference review. Details are embargoed until that process is finished.</p>
+        <span class="go">Details on request <i>→</i></span>
+      </a>
+      <a class="r-card" href="#youtube">
+        <div class="top"><span class="mono" style="color:var(--violet)">MSc coursework · Feb–Apr 2026</span><span class="st svc">Platform audit</span></div>
+        <h4>What YouTube shows you when you search "apartment hunting"</h4>
+        <p>13 days of daily rank tracking, RankFlow visualisations and transcript analysis. The results were shaped by creators' own working needs, and affordable housing never showed up.</p>
+        <span class="go">Read the research <i>→</i></span>
+      </a>
+    </div>
+
+    <div class="r-pair">
+      <a class="r-card" href="#memfusion">
+        <div class="top"><span class="mono" style="color:var(--violet)">First author · IEEE CICN 2025 &amp; IEEE iMETA 2025</span><span class="st acc">Accepted</span></div>
+        <h4>MemFusion-Tformer</h4>
+        <p>A transformer model that fuses traffic density, vehicle counts and OpenStreetMap road geometry to forecast urban congestion, integrated into a Unity digital twin of Jaipur's traffic network for adaptive signal control. Built during a research internship at MNIT Jaipur, funded by India's AMRUT government mission.</p>
+        <div class="metrics"><div><b>0.9967</b><span>R²</span></div><div><b>1.43%</b><span>MAPE</span></div><div><b>97,628</b><span>Records</span></div><div><b>178,651</b><span>Road segments</span></div></div>
+        <span class="go">Read the research <i>→</i></span>
+      </a>
+      <div class="r-card">
+        <div class="top"><span class="mono" style="color:var(--violet)">Springer LNEE · RASESIA 2024</span><span class="st pres">Presented</span></div>
+        <h4>Mobile Health Apps and Network Integration</h4>
+        <p><span class="st lit" style="margin-right:6px">Literature review</span> How mHealth apps integrate with healthcare networks through 5G, IoT, AI and interoperability standards like FHIR, with a focus on telecardiology. Co-authored with Rohit Kumar Gupta and presented at NIT Kurukshetra.</p>
+      </div>
+    </div>
+
+    <div class="service"><span class="st svc">Service</span><b>Technical Programme Committee, iMETA 2026</b><span>Reviewing submissions on immersive technologies and metaverse systems.</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <span class="label mono">About</span>
+      <p class="big">I'm Ananya. I moved to Dublin for a master's in HCI and found my place between <span class="serif">the lab</span> and <span class="serif">the canvas</span>.</p>
+      <p>My engineering degree means I think in systems and can build what I design. My research training means I don't trust a design until I've watched someone use it, and I check my own analysis again before I trust it.</p>
+      <p>Outside the studio, I spent four years as a facilitator in structured youth mentorship with Make A Difference (MAD). I'm looking for Product Designer or UX Researcher roles with an MR/XR lean, where research and craft both matter.</p>
+      <ol class="steps">
+        <li><b>Listen</b><span>Interviews, surveys, diary studies, the messy real context.</span></li>
+        <li><b>Frame</b><span>Thematic analysis until one problem is clearly worth solving.</span></li>
+        <li><b>Prototype</b><span>Figma for flows, Unity or code when it has to feel real.</span></li>
+        <li><b>Validate</b><span>Usability tests and measures like NASA-TLX.</span></li>
+      </ol>
+      <div class="edu">
+        <div><b>MSc Human-Computer Interaction</b><span>University College Dublin · 2025–26</span></div>
+        <div><b>BTech Information Technology</b><span>Manipal University Jaipur · 2021–25</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="sub-head sub-head-side"><h3>Skills, <span class="serif" style="color:var(--violet-hi)">as a signal</span></h3></div>
+    <div class="skills-diagram-wrap" id="skillsDiagram">
+      <svg class="skills-diagram skills-helix" viewBox="-24 -16 528 920" role="img" aria-label="Skills shown as a double helix grouped into four strands: research methods, research and data, design, and build">
+<g class="sk-group" data-cat="research">
+<rect class="sk-band-bg" x="8" y="14.0" width="464" height="272.0" rx="16"/>
+<text class="sk-hub sk-band-label" x="36" y="150.0" text-anchor="middle" transform="rotate(-90 36 150.0)" tabindex="0" role="button" aria-label="RESEARCH METHODS skills">RESEARCH METHODS</text>
+<path id="sk-path-research-L" class="sk-link" d="M 213.8 25.0 L 210.5 29.0 L 207.6 33.0 L 205.2 37.0 L 203.2 41.0 L 201.6 45.0 L 200.6 49.0 L 200.1 53.0 L 200.1 57.0 L 200.6 61.0 L 201.6 65.0 L 203.2 69.0 L 205.2 73.0 L 207.6 77.0 L 210.5 81.0 L 213.8 85.0 L 217.4 89.0 L 221.3 93.0 L 225.5 97.0 L 229.8 101.0 L 234.3 105.0 L 238.9 109.0 L 243.4 113.0 L 247.9 117.0 L 252.4 121.0 L 256.6 125.0 L 260.7 129.0 L 264.4 133.0 L 267.9 137.0 L 271.0 141.0 L 273.7 145.0 L 275.9 149.0 L 277.7 153.0 L 279.0 157.0 L 279.7 161.0 L 280.0 165.0 L 279.7 169.0 L 279.0 173.0 L 277.7 177.0 L 275.9 181.0 L 273.7 185.0 L 271.0 189.0 L 267.9 193.0 L 264.4 197.0 L 260.7 201.0 L 256.6 205.0 L 252.4 209.0 L 247.9 213.0 L 243.4 217.0 L 238.9 221.0 L 234.3 225.0 L 229.8 229.0 L 225.5 233.0 L 221.3 237.0 L 217.4 241.0 L 213.8 245.0 L 210.5 249.0 L 207.6 253.0 L 205.2 257.0 L 203.2 261.0 L 201.6 265.0 L 200.6 269.0 L 200.1 273.0 L 200.1 277.0 L 200.6 281.0 L 201.6 285.0 L 203.2 289.0 L 205.2 293.0 L 205.2 293.0"/>
+<path id="sk-path-research-R" class="sk-link" d="M 266.2 25.0 L 269.5 29.0 L 272.4 33.0 L 274.8 37.0 L 276.8 41.0 L 278.4 45.0 L 279.4 49.0 L 279.9 53.0 L 279.9 57.0 L 279.4 61.0 L 278.4 65.0 L 276.8 69.0 L 274.8 73.0 L 272.4 77.0 L 269.5 81.0 L 266.2 85.0 L 262.6 89.0 L 258.7 93.0 L 254.5 97.0 L 250.2 101.0 L 245.7 105.0 L 241.1 109.0 L 236.6 113.0 L 232.1 117.0 L 227.6 121.0 L 223.4 125.0 L 219.3 129.0 L 215.6 133.0 L 212.1 137.0 L 209.0 141.0 L 206.3 145.0 L 204.1 149.0 L 202.3 153.0 L 201.0 157.0 L 200.3 161.0 L 200.0 165.0 L 200.3 169.0 L 201.0 173.0 L 202.3 177.0 L 204.1 181.0 L 206.3 185.0 L 209.0 189.0 L 212.1 193.0 L 215.6 197.0 L 219.3 201.0 L 223.4 205.0 L 227.6 209.0 L 232.1 213.0 L 236.6 217.0 L 241.1 221.0 L 245.7 225.0 L 250.2 229.0 L 254.5 233.0 L 258.7 237.0 L 262.6 241.0 L 266.2 245.0 L 269.5 249.0 L 272.4 253.0 L 274.8 257.0 L 276.8 261.0 L 278.4 265.0 L 279.4 269.0 L 279.9 273.0 L 279.9 277.0 L 279.4 281.0 L 278.4 285.0 L 276.8 289.0 L 274.8 293.0 L 274.8 293.0"/>
+<path class="sk-link" d="M 203.6 40.0 L 276.4 40.0"/>
+<circle class="sk-node" cx="203.6" cy="40.0" r="3.6"/>
+<text class="sk-label" x="192.6" y="40.0" text-anchor="end" dominant-baseline="middle">Usability testing</text>
+<path class="sk-link" d="M 205.7 74.0 L 274.3 74.0"/>
+<circle class="sk-node" cx="274.3" cy="74.0" r="3.6"/>
+<text class="sk-label" x="285.3" y="74.0" text-anchor="start" dominant-baseline="middle">Interviews</text>
+<path class="sk-link" d="M 237.7 108.0 L 242.3 108.0"/>
+<circle class="sk-node" cx="237.7" cy="108.0" r="3.6"/>
+<text class="sk-label" x="226.7" y="108.0" text-anchor="end" dominant-baseline="middle">Thematic analysis</text>
+<path class="sk-link" d="M 271.7 142.0 L 208.3 142.0"/>
+<circle class="sk-node" cx="208.3" cy="142.0" r="3.6"/>
+<text class="sk-label" x="197.3" y="142.0" text-anchor="end" dominant-baseline="middle">Surveys</text>
+<path class="sk-link" d="M 278.0 176.0 L 202.0 176.0"/>
+<circle class="sk-node" cx="278.0" cy="176.0" r="3.6"/>
+<text class="sk-label" x="289.0" y="176.0" text-anchor="start" dominant-baseline="middle">Diary studies</text>
+<path class="sk-link" d="M 251.3 210.0 L 228.7 210.0"/>
+<circle class="sk-node" cx="228.7" cy="210.0" r="3.6"/>
+<text class="sk-label" x="217.7" y="210.0" text-anchor="end" dominant-baseline="middle">Within-subjects studies</text>
+<path class="sk-link" d="M 214.7 244.0 L 265.3 244.0"/>
+<circle class="sk-node" cx="214.7" cy="244.0" r="3.6"/>
+<text class="sk-label" x="203.7" y="244.0" text-anchor="end" dominant-baseline="middle">NASA-TLX</text>
+<path class="sk-link" d="M 200.1 278.0 L 279.9 278.0"/>
+<circle class="sk-node" cx="279.9" cy="278.0" r="3.6"/>
+<text class="sk-label" x="290.9" y="278.0" text-anchor="start" dominant-baseline="middle">Heuristic evaluation</text>
+</g>
+<g class="sk-group" data-cat="data">
+<rect class="sk-band-bg" x="8" y="286.0" width="464" height="170.0" rx="16"/>
+<text class="sk-hub sk-band-label" x="36" y="371.0" text-anchor="middle" transform="rotate(-90 36 371.0)" tabindex="0" role="button" aria-label="RESEARCH & DATA skills">RESEARCH & DATA</text>
+<path id="sk-path-data-L" class="sk-link" d="M 207.6 297.0 L 210.5 301.0 L 213.8 305.0 L 217.4 309.0 L 221.3 313.0 L 225.5 317.0 L 229.8 321.0 L 234.3 325.0 L 238.9 329.0 L 243.4 333.0 L 247.9 337.0 L 252.4 341.0 L 256.6 345.0 L 260.7 349.0 L 264.4 353.0 L 267.9 357.0 L 271.0 361.0 L 273.7 365.0 L 275.9 369.0 L 277.7 373.0 L 279.0 377.0 L 279.7 381.0 L 280.0 385.0 L 279.7 389.0 L 279.0 393.0 L 277.7 397.0 L 275.9 401.0 L 273.7 405.0 L 271.0 409.0 L 267.9 413.0 L 264.4 417.0 L 260.7 421.0 L 256.6 425.0 L 252.4 429.0 L 247.9 433.0 L 243.4 437.0 L 238.9 441.0 L 234.3 445.0 L 229.8 449.0 L 225.5 453.0 L 221.3 457.0 L 217.4 461.0 L 215.6 463.0"/>
+<path id="sk-path-data-R" class="sk-link" d="M 272.4 297.0 L 269.5 301.0 L 266.2 305.0 L 262.6 309.0 L 258.7 313.0 L 254.5 317.0 L 250.2 321.0 L 245.7 325.0 L 241.1 329.0 L 236.6 333.0 L 232.1 337.0 L 227.6 341.0 L 223.4 345.0 L 219.3 349.0 L 215.6 353.0 L 212.1 357.0 L 209.0 361.0 L 206.3 365.0 L 204.1 369.0 L 202.3 373.0 L 201.0 377.0 L 200.3 381.0 L 200.0 385.0 L 200.3 389.0 L 201.0 393.0 L 202.3 397.0 L 204.1 401.0 L 206.3 405.0 L 209.0 409.0 L 212.1 413.0 L 215.6 417.0 L 219.3 421.0 L 223.4 425.0 L 227.6 429.0 L 232.1 433.0 L 236.6 437.0 L 241.1 441.0 L 245.7 445.0 L 250.2 449.0 L 254.5 453.0 L 258.7 457.0 L 262.6 461.0 L 264.4 463.0"/>
+<path class="sk-link" d="M 220.3 312.0 L 259.7 312.0"/>
+<circle class="sk-node" cx="220.3" cy="312.0" r="3.6"/>
+<text class="sk-label" x="209.3" y="312.0" text-anchor="end" dominant-baseline="middle">Python</text>
+<path class="sk-link" d="M 257.6 346.0 L 222.4 346.0"/>
+<circle class="sk-node" cx="222.4" cy="346.0" r="3.6"/>
+<text class="sk-label" x="211.4" y="346.0" text-anchor="end" dominant-baseline="middle">R</text>
+<path class="sk-link" d="M 279.6 380.0 L 200.4 380.0"/>
+<circle class="sk-node" cx="279.6" cy="380.0" r="3.6"/>
+<text class="sk-label" x="290.6" y="380.0" text-anchor="start" dominant-baseline="middle">SQL</text>
+<path class="sk-link" d="M 267.0 414.0 L 213.0 414.0"/>
+<circle class="sk-node" cx="213.0" cy="414.0" r="3.6"/>
+<text class="sk-label" x="202.0" y="414.0" text-anchor="end" dominant-baseline="middle">Nonparametric stats</text>
+<path class="sk-link" d="M 230.9 448.0 L 249.1 448.0"/>
+<circle class="sk-node" cx="230.9" cy="448.0" r="3.6"/>
+<text class="sk-label" x="219.9" y="448.0" text-anchor="end" dominant-baseline="middle">RankFlow</text>
+</g>
+<g class="sk-group" data-cat="design">
+<rect class="sk-band-bg" x="8" y="456.0" width="464" height="170.0" rx="16"/>
+<text class="sk-hub sk-band-label" x="36" y="541.0" text-anchor="middle" transform="rotate(-90 36 541.0)" tabindex="0" role="button" aria-label="DESIGN skills">DESIGN</text>
+<path id="sk-path-design-L" class="sk-link" d="M 212.1 467.0 L 209.0 471.0 L 206.3 475.0 L 204.1 479.0 L 202.3 483.0 L 201.0 487.0 L 200.3 491.0 L 200.0 495.0 L 200.3 499.0 L 201.0 503.0 L 202.3 507.0 L 204.1 511.0 L 206.3 515.0 L 209.0 519.0 L 212.1 523.0 L 215.6 527.0 L 219.3 531.0 L 223.4 535.0 L 227.6 539.0 L 232.1 543.0 L 236.6 547.0 L 241.1 551.0 L 245.7 555.0 L 250.2 559.0 L 254.5 563.0 L 258.7 567.0 L 262.6 571.0 L 266.2 575.0 L 269.5 579.0 L 272.4 583.0 L 274.8 587.0 L 276.8 591.0 L 278.4 595.0 L 279.4 599.0 L 279.9 603.0 L 279.9 607.0 L 279.4 611.0 L 278.4 615.0 L 276.8 619.0 L 274.8 623.0 L 272.4 627.0 L 269.5 631.0 L 267.9 633.0"/>
+<path id="sk-path-design-R" class="sk-link" d="M 267.9 467.0 L 271.0 471.0 L 273.7 475.0 L 275.9 479.0 L 277.7 483.0 L 279.0 487.0 L 279.7 491.0 L 280.0 495.0 L 279.7 499.0 L 279.0 503.0 L 277.7 507.0 L 275.9 511.0 L 273.7 515.0 L 271.0 519.0 L 267.9 523.0 L 264.4 527.0 L 260.7 531.0 L 256.6 535.0 L 252.4 539.0 L 247.9 543.0 L 243.4 547.0 L 238.9 551.0 L 234.3 555.0 L 229.8 559.0 L 225.5 563.0 L 221.3 567.0 L 217.4 571.0 L 213.8 575.0 L 210.5 579.0 L 207.6 583.0 L 205.2 587.0 L 203.2 591.0 L 201.6 595.0 L 200.6 599.0 L 200.1 603.0 L 200.1 607.0 L 200.6 611.0 L 201.6 615.0 L 203.2 619.0 L 205.2 623.0 L 207.6 627.0 L 210.5 631.0 L 212.1 633.0"/>
+<path class="sk-link" d="M 202.7 482.0 L 277.3 482.0"/>
+<circle class="sk-node" cx="277.3" cy="482.0" r="3.6"/>
+<text class="sk-label" x="288.3" y="482.0" text-anchor="start" dominant-baseline="middle">Figma</text>
+<path class="sk-link" d="M 207.0 516.0 L 273.0 516.0"/>
+<circle class="sk-node" cx="207.0" cy="516.0" r="3.6"/>
+<text class="sk-label" x="196.0" y="516.0" text-anchor="end" dominant-baseline="middle">Prototyping</text>
+<path class="sk-link" d="M 240.0 550.0 L 240.0 550.0"/>
+<circle class="sk-node" cx="240.0" cy="550.0" r="3.6"/>
+<text class="sk-label" x="251.0" y="550.0" text-anchor="start" dominant-baseline="middle">iOS HIG</text>
+<path class="sk-link" d="M 273.0 584.0 L 207.0 584.0"/>
+<circle class="sk-node" cx="273.0" cy="584.0" r="3.6"/>
+<text class="sk-label" x="284.0" y="584.0" text-anchor="start" dominant-baseline="middle">Service design</text>
+<path class="sk-link" d="M 277.3 618.0 L 202.7 618.0"/>
+<circle class="sk-node" cx="202.7" cy="618.0" r="3.6"/>
+<text class="sk-label" x="191.7" y="618.0" text-anchor="end" dominant-baseline="middle">Signage & icon systems</text>
+</g>
+<g class="sk-group" data-cat="build">
+<rect class="sk-band-bg" x="8" y="626.0" width="464" height="252.0" rx="16"/>
+<text class="sk-hub sk-band-label" x="36" y="752.0" text-anchor="middle" transform="rotate(-90 36 752.0)" tabindex="0" role="button" aria-label="BUILD skills">BUILD</text>
+<path id="sk-path-build-L" class="sk-link" d="M 264.4 637.0 L 260.7 641.0 L 256.6 645.0 L 252.4 649.0 L 247.9 653.0 L 243.4 657.0 L 238.9 661.0 L 234.3 665.0 L 229.8 669.0 L 225.5 673.0 L 221.3 677.0 L 217.4 681.0 L 213.8 685.0 L 210.5 689.0 L 207.6 693.0 L 205.2 697.0 L 203.2 701.0 L 201.6 705.0 L 200.6 709.0 L 200.1 713.0 L 200.1 717.0 L 200.6 721.0 L 201.6 725.0 L 203.2 729.0 L 205.2 733.0 L 207.6 737.0 L 210.5 741.0 L 213.8 745.0 L 217.4 749.0 L 221.3 753.0 L 225.5 757.0 L 229.8 761.0 L 234.3 765.0 L 238.9 769.0 L 243.4 773.0 L 247.9 777.0 L 252.4 781.0 L 256.6 785.0 L 260.7 789.0 L 264.4 793.0 L 267.9 797.0 L 271.0 801.0 L 273.7 805.0 L 275.9 809.0 L 277.7 813.0 L 279.0 817.0 L 279.7 821.0 L 280.0 825.0 L 279.7 829.0 L 279.0 833.0 L 277.7 837.0 L 275.9 841.0 L 273.7 845.0 L 271.0 849.0 L 267.9 853.0 L 264.4 857.0 L 260.7 861.0 L 256.6 865.0 L 252.4 869.0 L 250.2 871.0"/>
+<path id="sk-path-build-R" class="sk-link" d="M 215.6 637.0 L 219.3 641.0 L 223.4 645.0 L 227.6 649.0 L 232.1 653.0 L 236.6 657.0 L 241.1 661.0 L 245.7 665.0 L 250.2 669.0 L 254.5 673.0 L 258.7 677.0 L 262.6 681.0 L 266.2 685.0 L 269.5 689.0 L 272.4 693.0 L 274.8 697.0 L 276.8 701.0 L 278.4 705.0 L 279.4 709.0 L 279.9 713.0 L 279.9 717.0 L 279.4 721.0 L 278.4 725.0 L 276.8 729.0 L 274.8 733.0 L 272.4 737.0 L 269.5 741.0 L 266.2 745.0 L 262.6 749.0 L 258.7 753.0 L 254.5 757.0 L 250.2 761.0 L 245.7 765.0 L 241.1 769.0 L 236.6 773.0 L 232.1 777.0 L 227.6 781.0 L 223.4 785.0 L 219.3 789.0 L 215.6 793.0 L 212.1 797.0 L 209.0 801.0 L 206.3 805.0 L 204.1 809.0 L 202.3 813.0 L 201.0 817.0 L 200.3 821.0 L 200.0 825.0 L 200.3 829.0 L 201.0 833.0 L 202.3 837.0 L 204.1 841.0 L 206.3 845.0 L 209.0 849.0 L 212.1 853.0 L 215.6 857.0 L 219.3 861.0 L 223.4 865.0 L 227.6 869.0 L 229.8 871.0"/>
+<path class="sk-link" d="M 249.1 652.0 L 230.9 652.0"/>
+<circle class="sk-node" cx="249.1" cy="652.0" r="3.6"/>
+<text class="sk-label" x="260.1" y="652.0" text-anchor="start" dominant-baseline="middle">Unity</text>
+<path class="sk-link" d="M 213.0 686.0 L 267.0 686.0"/>
+<circle class="sk-node" cx="267.0" cy="686.0" r="3.6"/>
+<text class="sk-label" x="278.0" y="686.0" text-anchor="start" dominant-baseline="middle">Meta Quest 3</text>
+<path class="sk-link" d="M 200.4 720.0 L 279.6 720.0"/>
+<circle class="sk-node" cx="200.4" cy="720.0" r="3.6"/>
+<text class="sk-label" x="189.4" y="720.0" text-anchor="end" dominant-baseline="middle">Lens Studio</text>
+<path class="sk-link" d="M 222.4 754.0 L 257.6 754.0"/>
+<circle class="sk-node" cx="257.6" cy="754.0" r="3.6"/>
+<text class="sk-label" x="268.6" y="754.0" text-anchor="start" dominant-baseline="middle">JavaScript</text>
+<path class="sk-link" d="M 259.7 788.0 L 220.3 788.0"/>
+<circle class="sk-node" cx="259.7" cy="788.0" r="3.6"/>
+<text class="sk-label" x="270.7" y="788.0" text-anchor="start" dominant-baseline="middle">PHP</text>
+<path class="sk-link" d="M 279.9 822.0 L 200.1 822.0"/>
+<circle class="sk-node" cx="200.1" cy="822.0" r="3.6"/>
+<text class="sk-label" x="189.1" y="822.0" text-anchor="end" dominant-baseline="middle">Lovable</text>
+<path class="sk-link" d="M 265.3 856.0 L 214.7 856.0"/>
+<circle class="sk-node" cx="265.3" cy="856.0" r="3.6"/>
+<text class="sk-label" x="276.3" y="856.0" text-anchor="start" dominant-baseline="middle">AI prompting</text>
+</g>
+<path id="sk-path-full" d="M 213.0 26.0 L 209.8 30.0 L 207.0 34.0 L 204.6 38.0 L 202.7 42.0 L 201.3 46.0 L 200.4 50.0 L 200.0 54.0 L 200.1 58.0 L 200.8 62.0 L 202.0 66.0 L 203.6 70.0 L 205.7 74.0 L 208.3 78.0 L 211.3 82.0 L 214.7 86.0 L 218.4 90.0 L 222.4 94.0 L 226.6 98.0 L 230.9 102.0 L 235.4 106.0 L 240.0 110.0 L 244.6 114.0 L 249.1 118.0 L 253.4 122.0 L 257.6 126.0 L 261.6 130.0 L 265.3 134.0 L 268.7 138.0 L 271.7 142.0 L 274.3 146.0 L 276.4 150.0 L 278.0 154.0 L 279.2 158.0 L 279.9 162.0 L 280.0 166.0 L 279.6 170.0 L 278.7 174.0 L 277.3 178.0 L 275.4 182.0 L 273.0 186.0 L 270.2 190.0 L 267.0 194.0 L 263.5 198.0 L 259.7 202.0 L 255.6 206.0 L 251.3 210.0 L 246.8 214.0 L 242.3 218.0 L 237.7 222.0 L 233.2 226.0 L 228.7 230.0 L 224.4 234.0 L 220.3 238.0 L 216.5 242.0 L 213.0 246.0 L 209.8 250.0 L 207.0 254.0 L 204.6 258.0 L 202.7 262.0 L 201.3 266.0 L 200.4 270.0 L 200.0 274.0 L 200.1 278.0 L 200.8 282.0 L 202.0 286.0 L 203.6 290.0 L 205.7 294.0 L 208.3 298.0 L 211.3 302.0 L 214.7 306.0 L 218.4 310.0 L 222.4 314.0 L 226.6 318.0 L 230.9 322.0 L 235.4 326.0 L 240.0 330.0 L 244.6 334.0 L 249.1 338.0 L 253.4 342.0 L 257.6 346.0 L 261.6 350.0 L 265.3 354.0 L 268.7 358.0 L 271.7 362.0 L 274.3 366.0 L 276.4 370.0 L 278.0 374.0 L 279.2 378.0 L 279.9 382.0 L 280.0 386.0 L 279.6 390.0 L 278.7 394.0 L 277.3 398.0 L 275.4 402.0 L 273.0 406.0 L 270.2 410.0 L 267.0 414.0 L 263.5 418.0 L 259.7 422.0 L 255.6 426.0 L 251.3 430.0 L 246.8 434.0 L 242.3 438.0 L 237.7 442.0 L 233.2 446.0 L 228.7 450.0 L 224.4 454.0 L 220.3 458.0 L 216.5 462.0 L 213.0 466.0 L 209.8 470.0 L 207.0 474.0 L 204.6 478.0 L 202.7 482.0 L 201.3 486.0 L 200.4 490.0 L 200.0 494.0 L 200.1 498.0 L 200.8 502.0 L 202.0 506.0 L 203.6 510.0 L 205.7 514.0 L 208.3 518.0 L 211.3 522.0 L 214.7 526.0 L 218.4 530.0 L 222.4 534.0 L 226.6 538.0 L 230.9 542.0 L 235.4 546.0 L 240.0 550.0 L 244.6 554.0 L 249.1 558.0 L 253.4 562.0 L 257.6 566.0 L 261.6 570.0 L 265.3 574.0 L 268.7 578.0 L 271.7 582.0 L 274.3 586.0 L 276.4 590.0 L 278.0 594.0 L 279.2 598.0 L 279.9 602.0 L 280.0 606.0 L 279.6 610.0 L 278.7 614.0 L 277.3 618.0 L 275.4 622.0 L 273.0 626.0 L 270.2 630.0 L 267.0 634.0 L 263.5 638.0 L 259.7 642.0 L 255.6 646.0 L 251.3 650.0 L 246.8 654.0 L 242.3 658.0 L 237.7 662.0 L 233.2 666.0 L 228.7 670.0 L 224.4 674.0 L 220.3 678.0 L 216.5 682.0 L 213.0 686.0 L 209.8 690.0 L 207.0 694.0 L 204.6 698.0 L 202.7 702.0 L 201.3 706.0 L 200.4 710.0 L 200.0 714.0 L 200.1 718.0 L 200.8 722.0 L 202.0 726.0 L 203.6 730.0 L 205.7 734.0 L 208.3 738.0 L 211.3 742.0 L 214.7 746.0 L 218.4 750.0 L 222.4 754.0 L 226.6 758.0 L 230.9 762.0 L 235.4 766.0 L 240.0 770.0 L 244.6 774.0 L 249.1 778.0 L 253.4 782.0 L 257.6 786.0 L 261.6 790.0 L 265.3 794.0 L 268.7 798.0 L 271.7 802.0 L 274.3 806.0 L 276.4 810.0 L 278.0 814.0 L 279.2 818.0 L 279.9 822.0 L 280.0 826.0 L 279.6 830.0 L 278.7 834.0 L 277.3 838.0 L 275.4 842.0 L 273.0 846.0 L 270.2 850.0 L 267.0 854.0 L 263.5 858.0 L 259.7 862.0 L 255.6 866.0 L 251.3 870.0 L 246.8 874.0 L 244.6 876.0" fill="none" stroke="none"/>
+<circle class="sk-signal" r="2.6"><animateMotion dur="20s" repeatCount="indefinite" rotate="auto"><mpath href="#sk-path-full"/></animateMotion></circle>
+<line class="sk-divider" x1="8" y1="286" x2="472" y2="286"/>
+<line class="sk-divider" x1="8" y1="456" x2="472" y2="456"/>
+<line class="sk-divider" x1="8" y1="626" x2="472" y2="626"/>
+</svg>
+      <div class="sk-legend" role="group" aria-label="Filter skills by category">
+        <button type="button" class="sk-pill" data-cat="research" style="--pc:#9B6BFF">Research methods</button>
+        <button type="button" class="sk-pill" data-cat="data" style="--pc:#9B6BFF">Research &amp; data</button>
+        <button type="button" class="sk-pill" data-cat="design" style="--pc:#9B6BFF">Design</button>
+        <button type="button" class="sk-pill" data-cat="build" style="--pc:#9B6BFF">Build</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="label mono">Contact</span>
+    <h2>Let's design<br>something people <span class="serif">feel.</span></h2>
+    <div class="mailbox">
+      <span class="mail" id="mail">ananyachandraker02@gmail.com</span>
+      <button class="btn primary" id="copy" type="button">Copy email</button>
+      <span class="copied" id="copied" role="status"></span>
+      <details class="cv-menu">
+        <summary class="btn dim">Download CV <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13h10"/></svg></summary>
+        <div class="cv-menu-list">
+          <button type="button" class="cv-dl" data-cv="design"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6l2 2v10H4z"/><path d="M10 2v2h2"/></svg>Design CV<span class="mono tag">PDF</span></button>
+          <button type="button" class="cv-dl" data-cv="research"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6l2 2v10H4z"/><path d="M10 2v2h2"/></svg>Research CV<span class="mono tag">PDF</span></button>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ AED ============ -->
+<article class="page" id="p-aed" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Case study</span><span class="chip">IS41350 HCI Design Project</span><span class="chip">UCD General Practice</span><span class="chip">May–Aug 2026</span></div>
+      <h1>Getting bystanders to a defibrillator, <span class="serif">fast.</span></h1>
+      <p class="sum">An environmental wayfinding system that helps bystanders find and use an AED during cardiac arrest. Designed with UCD General Practice, it cut location time nearly in half in usability testing.</p>
+      <dl class="facts pg-facts"><div><dt>Partner</dt><dd>Dr Tomás Barry</dd></div><div><dt>My role</dt><dd>Research lead · 3 of 5 concepts</dd></div><div><dt>Methods</dt><dd>Interviews · survey · workshop</dd></div><div><dt>Result</dt><dd>1:36 vs 2:10 to find AED</dd></div></dl>
+    </header>
+    <div class="pg-visual">
+      <svg viewBox="0 0 1000 500" role="img" aria-label="The three directional AED signs from the wayfinding system: left arrow, up arrow and right arrow, in the ILCOR-standard green">
+        <defs>
+          <filter id="pg-aed2-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".5"/></filter>
+        </defs>
+        <rect width="1000" height="500" fill="#14111D"/>
+        <g transform="translate(150,147)" filter="url(#pg-aed2-sh)">
+          <rect width="240" height="300" rx="22" fill="#348C00" stroke="#fff" stroke-width="4"/>
+          <rect x="150" y="16" width="56" height="56" rx="28" fill="#fff"/>
+          <path d="M178 30 v28 M164 44 h28" stroke="#348C00" stroke-width="7" stroke-linecap="round"/>
+          <path d="M120 90 C84 68 84 40 104 38 C113 37 117 44 120 50 C123 44 127 37 136 38 C156 40 156 68 120 90Z" fill="#fff"/>
+          <text x="120" y="208" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="56" fill="#fff">AED</text>
+          <path d="M60 255 h70 M60 255 l20 -16 M60 255 l20 16" class="blink" style="animation-delay:0s" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(610,147)" filter="url(#pg-aed2-sh)">
+          <rect width="240" height="300" rx="22" fill="#348C00" stroke="#fff" stroke-width="4"/>
+          <rect x="150" y="16" width="56" height="56" rx="28" fill="#fff"/>
+          <path d="M178 30 v28 M164 44 h28" stroke="#348C00" stroke-width="7" stroke-linecap="round"/>
+          <path d="M120 90 C84 68 84 40 104 38 C113 37 117 44 120 50 C123 44 127 37 136 38 C156 40 156 68 120 90Z" fill="#fff"/>
+          <text x="120" y="208" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="56" fill="#fff">AED</text>
+          <path d="M170 255 h-70 M170 255 l-20 -16 M170 255 l-20 16" class="blink" style="animation-delay:.8s" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(370,52)" filter="url(#pg-aed2-sh)">
+          <rect width="260" height="380" rx="24" fill="#348C00" stroke="#fff" stroke-width="4"/>
+          <rect x="164" y="18" width="62" height="62" rx="31" fill="#fff"/>
+          <path d="M195 33 v32 M179 49 h32" stroke="#348C00" stroke-width="8" stroke-linecap="round"/>
+          <path d="M130 100 C90 76 90 44 112 42 C122 41 126 49 130 56 C134 49 138 41 148 42 C170 44 170 76 130 100Z" fill="#fff"/>
+          <text x="130" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="62" fill="#fff">AED</text>
+          <path d="M130 345 v-70 M130 275 l-20 20 M130 275 l20 20" class="blink" style="animation-delay:.4s" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="pg-sec"><h2>The problem</h2><div class="body">
+      <p>Ireland has strong CPR training and widespread AED availability, yet a stubborn gap remains between the infrastructure and what bystanders actually do. People don't know where the nearest AED is, and even when they find one, they don't feel confident enough to use it.</p>
+      <p class="pull">In the 90 seconds after someone collapses, that gap costs lives.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Research</h2><div class="body">
+      <p>With our partner Dr Tomás Barry (UCD School of Medicine), the team ran three semi-structured interviews with professional stakeholders and a 13-respondent public survey.</p>
+      <div class="cards3">
+        <div><span class="mono">Interview</span><b>Irish Heart Foundation</b><span>Training lead</span></div>
+        <div><span class="mono">Interview</span><b>Community First Response</b><span>Coordinator</span></div>
+        <div><span class="mono">Interview</span><b>National OHCA Registry</b><span>Contributor</span></div>
+      </div>
+      <p><strong>I led the thematic analysis end to end.</strong> I built the initial codebook, then went back to it on my own: merging two overlapping themes and checking that merge against all 24 coded quotes one by one, splitting codes that were doing double duty, and marking one theme's evidence gap honestly instead of forcing a loose quote to fill it.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>My role</h2><div class="body">
+      <p>Three of the system's five design concepts were mine.</p>
+      <div class="cards3">
+        <div><span class="mono">Concept</span><b>Environmental Wayfinding</b><span>Signage and floor arrows that lead the way without a phone.</span></div>
+        <div><span class="mono">Concept</span><b>Universal Icon System</b><span>Four icons that read instantly under stress.</span></div>
+        <div><span class="mono">Concept</span><b>AED Cabinet Redesign</b><span>Including a day/night visibility treatment I introduced beyond the brief.</span></div>
+      </div>
+      <div class="shots plain">
+        <div class="pair-stack">
+          <figure><img src="/_blob/2dc4b6b89f2795b885548cc57580e19b" alt="Early concept sketch of a street-corner sign pointing to the nearest AED, alongside existing wayfinding signage" loading="lazy"><figcaption>Environmental Wayfinding: a street sign doing double duty</figcaption></figure>
+          <figure><img src="/_blob/3e4b11be9363d77a614ab6a42325d1e9" alt="Early concept sketch of a corridor with overhead and wall-mounted AED signs at increasing distances" loading="lazy"><figcaption>Environmental Wayfinding: signage leading down a corridor</figcaption></figure>
+        </div>
+        <figure><img src="/_blob/37a5889afc4a23f5b189d39c2394fca6" alt="Hand-drawn four-step icon system: call for help, chest compressions, find the AED, use the AED" loading="lazy"><figcaption>Universal Icon System: before testing flagged the compressions icon</figcaption></figure>
+        <figure><img src="/_blob/b89547f2df4a79169eca3426dee1f8e9" alt="Early sketch of a redesigned AED cabinet, split to show day and night visibility treatments" loading="lazy"><figcaption>AED Cabinet Redesign: day/night treatment</figcaption></figure>
+      </div>
+      <p>I also restructured the team's portfolio into its current phase-based format, and caught a content misclassification along the way.</p>
+    </div></div>
+
+    <div class="pg-sec">
+      <div class="pg-sec-media"><h2>Design decisions</h2>
+        <figure class="phone-shot"><img src="/_blob/1dedba74d68d1506e5dd42721bad548a" alt="The AED Advice placard, listing five reassurance points for bystanders, a QR code to resources, and the AED emergency steps" loading="lazy"><figcaption>The AED Advice placard</figcaption></figure>
+      </div>
+      <div class="body">
+      <p><strong>We deliberately rejected an app.</strong> Looking for a physical sign is instinctive under stress; unlocking a phone and opening an app is not.</p>
+      <ul class="pts">
+        <li><b>Physical signage and floor arrows</b> that lead from any corridor to the cabinet</li>
+        <li><b>A four-icon universal system</b> for recognition at a glance</li>
+        <li><b>A redesigned cabinet</b> with day and night visibility treatments</li>
+        <li><b>An AED advice placard</b> to build confidence at the moment of use</li>
+        <li><b>An OHCA public-education zine</b> for awareness before an emergency happens</li>
+      </ul>
+      <p>Colour and layout were grounded in existing ILCOR guidelines rather than invented from scratch.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Validation</h2><div class="body">
+      <p>An in-person usability workshop with 6 participants, in two groups of three, compared navigation with and without the system.</p>
+      <div class="compare" role="img" aria-label="Time to locate the AED: 1 minute 36 seconds with the system, 2 minutes 10 seconds without">
+        <div class="row"><span>With the system</span><div class="trk"><i style="width:64%;background:var(--violet)"></i></div><b style="color:var(--violet-hi)">1:36</b></div>
+        <div class="row"><span>Without</span><div class="trk"><i style="width:86.7%;background:#3A2A66"></i></div><b style="color:var(--mute)">2:10</b></div>
+        <div class="axis mono"><span></span><div><span>0:00</span><span>1:15</span><span>2:30</span></div><span></span></div>
+      </div>
+      <p>Participants using the Wayfinding System also reported markedly higher confidence.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Outcome</h2><div class="body">
+      <p>The team compiled its signage decisions into a standalone <strong>AED Signage Guidelines</strong> booklet so they can be reused beyond the workshop. The team portfolio was rated Very Good, with named praise for the survey results, the cabinet and AED design overview, and the revised thematic analysis.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Reflection</h2><div class="body">
+      <blockquote class="quote">The throughline across my individual contribution here, the theme merge, the interviews, the diagram rebuild, is the same instinct: check the thing again before you trust it. Research that's honest about its limits reads as more credible, not less. That's the standard I want to hold my own work to as a professional.</blockquote>
+    </div></div>
+
+    <a class="nextp" href="#cooki"><div><span class="mono">Next case study</span><b>Cooki: meal decisions for tired students</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ COOKI ============ -->
+<article class="page" id="p-cooki" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <div class="pg-head-split">
+      <header class="pg-head">
+        <div class="case-meta"><span class="chip hot">Case study</span><span class="chip">CHI Student Design Competition submission</span><span class="chip">Sept–Dec 2025</span></div>
+        <h1>Cooki: fewer decisions, <span class="serif">better dinners.</span></h1>
+        <p class="sum">A constraint-first meal decision tool for students in shared kitchens, grounded in a 37-respondent survey, a diary study and a competitive analysis of three existing apps.</p>
+        <dl class="facts pg-facts"><div><dt>Tools</dt><dd>Figma · iOS HIG</dd></div><div><dt>Research</dt><dd>Survey · diary · competitive</dd></div><div><dt>Prototype</dt><dd>11 lo-fi screens → hi-fi</dd></div><div><dt>Tested with</dt><dd>6 students</dd></div></dl>
+      </header>
+      <div class="pg-visual"><img src="/_blob/6c955cab65d0e5e2d685aa56e9638025" alt="Three hi-fi Cooki screens: the home feed, the app's splash screen, and the ingredient-based recipe creator" loading="lazy"></div>
+    </div>
+
+    <div class="pg-sec"><h2>The problem</h2><div class="body">
+      <p>Students in shared kitchens face a specific kind of decision fatigue: little time, tight budgets, patchy access to equipment and, as Baumeister's ego depletion model and Iyengar and Lepper's choice-overload research suggest, less capacity to make good food decisions the more tired they get.</p>
+      <p>Tasty, SuperCook and Mealime each solve part of the problem. None of them combine ingredient-based thinking with filtering built around these specific constraints.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Research</h2><div class="body">
+      <div class="cards3">
+        <div><span class="mono">Survey</span><b>37 respondents</b><span>89.2% UCD students, 10.8% working professionals</span></div>
+        <div><span class="mono">Diary study</span><b>3 participants</b><span>Tracked cooking and shopping over 2–3 days</span></div>
+        <div><span class="mono">Competitive</span><b>Tasty · SuperCook · Mealime</b><span>Compared on time, budget, equipment and planning</span></div>
+      </div>
+      <p><strong>What the survey said.</strong> Share of respondents:</p>
+      <div class="bars">
+        <div class="bar"><span>Spend €10 or less per meal</span><div class="trk"><i style="width:83.7%"></i></div><b>83.7%</b></div>
+        <div class="bar"><span>Decision difficulty moderate or higher</span><div class="trk"><i style="width:67.5%"></i></div><b>67.5%</b></div>
+        <div class="bar"><span>Time is a barrier</span><div class="trk"><i style="width:48.6%"></i></div><b>48.6%</b></div>
+        <div class="bar"><span>Motivation or energy is a barrier</span><div class="trk"><i style="width:48.6%"></i></div><b>48.6%</b></div>
+        <div class="bar"><span>Have hob access</span><div class="trk"><i style="width:45.9%"></i></div><b>45.9%</b></div>
+        <div class="bar"><span>Find recipes on social media</span><div class="trk"><i style="width:45.9%"></i></div><b>45.9%</b></div>
+        <div class="bar"><span>Planning ahead is a barrier</span><div class="trk"><i style="width:40.5%"></i></div><b>40.5%</b></div>
+        <div class="bar"><span>Have an oven</span><div class="trk"><i style="width:27%"></i></div><b>27%</b></div>
+      </div>
+      <p><strong>The diary study showed that end-of-day mental state drives behaviour.</strong> On good days, participants tried new recipes. On exhausted days, they fell back on the simplest dish or considered a takeaway. That pattern became the seed for the cooking-mode concept.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Personas</h2><div class="body">
+      <div class="cards3">
+        <div><span class="mono">Persona</span><b>The careful planner</b><span>Budget-conscious, hates waste.</span></div>
+        <div><span class="mono">Persona</span><b>Emma, the social-media cook</b><span>Finds recipes on TikTok, defaults to simple dishes when tired.</span></div>
+        <div><span class="mono">Persona</span><b>The low-energy cook</b><span>Limited equipment, limited patience.</span></div>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>Lo-fi prototype</h2><div class="body">
+      <p>Eleven screens, from Home and Weekly Planner to Menu Assistant, Recipe Detail, Cooking Mode, Pantry, Shopping List, Community Feed and Profile. <strong>Every screen mapped back to a survey finding.</strong> The Menu Assistant's step-by-step wizard answers the 40.5% who found planning difficult, and the rewards system in Profile answers the 48.6% who named motivation as a barrier.</p>
+    </div></div>
+
+    <div class="pg-sec">
+      <div class="pg-sec-media"><h2>Hi-fi: closing the gaps</h2>
+        <figure class="phone-shot"><img src="/_blob/b89c982ab5e03c1bc564833e7943b057" alt="Cooki home screen: a recommended recipe, a cultural-calendar prompt and suggested recipes" loading="lazy"><figcaption>Home screen</figcaption></figure>
+      </div>
+      <div class="body">
+      <p>Validating the lo-fi screens against the data exposed gaps, and hi-fi closed them. Respondents' most-wanted recipe information:</p>
+      <div class="bars">
+        <div class="bar"><span>Total time</span><div class="trk"><i style="width:67.6%"></i></div><b>67.6%</b></div>
+        <div class="bar"><span>Key ingredients → icon previews</span><div class="trk"><i style="width:56.8%"></i></div><b>56.8%</b></div>
+        <div class="bar"><span>Cost per serving → every card and list</span><div class="trk"><i style="width:54.1%"></i></div><b>54.1%</b></div>
+        <div class="bar"><span>Equipment needed → badges</span><div class="trk"><i style="width:51.4%"></i></div><b>51.4%</b></div>
+      </div>
+      <p>The standout addition was a <strong>three-mode cooking system: Light, Standard and Rich.</strong> It switches ingredient quantities and instruction complexity to match the time, equipment and energy someone has that evening. It answers the diary study's "exhausted day" pattern directly, and none of the three competitor apps offer anything like it.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Validation</h2>
+      <div class="body">
+      <p>Usability testing with 6 students confirmed the design matched how they actually cook:</p>
+      <ul class="pts">
+        <li><b>Faster decisions</b> through structured recommendations</li>
+        <li><b>Flexible cooking</b> through the mode selector</li>
+        <li><b>Low-friction execution</b> in Cooking Mode</li>
+        <li><b>Less waste</b> from ingredient-based suggestions</li>
+        <li><b>More motivation</b> from the lightweight rewards system</li>
+      </ul>
+      <div class="shots-row">
+        <figure class="phone-shot"><img src="/_blob/42481a3840f74357e4466eca646ec3e1" alt="Cooking Mode screen for a chicken stir-fry, with a Light / Standard / Rich serving-size toggle" loading="lazy"><figcaption>Cooking Mode</figcaption></figure>
+        <figure class="phone-shot"><img src="/_blob/fbc538595a62e36f66cbabf07f092267" alt="Rewards and points screen that turns cooking streaks into a lightweight motivation loop" loading="lazy"><figcaption>Rewards & points</figcaption></figure>
+      </div>
+    </div></div>
+
+    <a class="nextp" href="#heuristic"><div><span class="mono">Next case study</span><b>AI UX Heuristic Evaluation Engine</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ HEURISTIC ============ -->
+<article class="page" id="p-heuristic" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Case study</span><span class="chip">Independent project</span><span class="chip">Mar 2026–present</span></div>
+      <h1>A heuristic evaluator that checks <span class="serif">its own advice.</span></h1>
+      <p class="sum">An AI-powered engine that scrapes any website and evaluates it against Jakob Nielsen's ten usability heuristics. It started as a one-off audit and has grown, four versions in, into a UX Decision Intelligence Platform that prioritises what to fix, validates whether a fix actually worked, and now learns from that history.</p>
+      <dl class="facts pg-facts"><div><dt>Tools</dt><dd>Lovable · Firecrawl</dd></div><div><dt>Disciplines</dt><dd>UX research · data viz</dd></div><div><dt>Architecture</dt><dd>Multi-user · RLS</dd></div><div><dt>Try it</dt><dd><a href="https://ux-heuristic-evaluation.lovable.app/" target="_blank" rel="noopener" style="color:var(--violet-hi)">Live demo ↗</a></dd></div></dl>
+    </header>
+    <div class="pg-visual auto-h"><img src="/_blob/9639d78c0263011031fb42570829be5c" alt="UX Evaluator landing page: paste a URL, get an AI usability analysis scored against Nielsen's 10 heuristics" loading="lazy"></div>
+
+    <div class="pg-sec"><h2>The throughline</h2><div class="body">
+      <p class="pull">From analysing UX, to prioritising decisions, to validating real impact, to learning what works.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Evolution</h2><div class="body">
+      <div class="versions">
+        <div class="ver"><h3>Analysis</h3><p>Heuristic evaluation grounded in Nielsen's framework. The engine scrapes a site with Firecrawl, then an AI model evaluates it against each heuristic and returns issues, severity and recommendations, rolled up into an overall score and five sub-scores. My first full test, on example.com, found 7 UX issues at an overall score of 88.</p>
+          <div class="dash-shot"><img src="/_blob/e0fa1447728121396f4bd0f11c0d5ba1" alt="Results page for example.com: overall UX score 88, five sub-scores including Navigation and Efficiency, and a ranked list of top UX issues" loading="lazy"><figcaption>Results · score, sub-scores &amp; top issues</figcaption></div>
+        </div>
+        <div class="ver"><h3>Decision layer</h3><p>Findings alone don't tell a team what to do first, so V2 turns analysis into prioritisation.</p><ul><li>Impact vs effort scoring, sorted into Quick Wins, Strategic, Fill-ins and Avoid</li><li>KPI mapping to conversion rate, bounce rate and task completion</li><li>Automated task generation that turns every finding into a tracked to-do, with priority and status</li></ul>
+          <div class="dash-shot"><img src="/_blob/7af7404fdc7aa907b08249adeca79cce" alt="Impact vs Effort matrix sorting UX issues into Quick Wins, Strategic, Fill-ins and Avoid quadrants" loading="lazy"><figcaption>Impact vs effort matrix</figcaption></div>
+          <div class="dash-shot"><img src="/_blob/3bc70eea69d0c9462cb5fa084cfa55f3" alt="UX Tasks board: 25 auto-generated tasks with priority, impact, effort and risk tags for each heuristic finding" loading="lazy"><figcaption>Auto-generated task system</figcaption></div>
+        </div>
+        <div class="ver"><h3>Validation layer</h3><p>Closes the loop between a recommendation and its outcome: did the fix actually move the numbers, or just feel right?</p><ul><li>Before vs after comparison, re-scoring the same site after fixes ship</li><li>KPI tracking over time</li><li>Validation statuses: Improved, Partial Impact, No Impact</li><li>A Resolved / New issues feedback loop, visualised end to end</li><li>Trend and correlation analysis to show which fixes actually move the needle</li></ul>
+          <div class="dash-shot"><img src="/_blob/9c68e5a04a94c06e2a0c8192e5e27047" alt="Compare and Validate screen showing a site's score rising from 82 to 92, a +10 point change marked Partial Impact" loading="lazy"><figcaption>Compare &amp; validate · before vs after</figcaption></div>
+          <div class="dash-shot"><img src="/_blob/46f5ee6c92fc9c1e8102447e566a02d5" alt="Resolved and New Issues panels alongside a five-stage UX Feedback Loop: Analyze, Prioritize, Act, Measure, Learn" loading="lazy"><figcaption>Resolved / new issues &amp; feedback loop</figcaption></div>
+          <div class="dash-shot"><img src="/_blob/77083276163c7c8db79284c61d52d85f" alt="Sub-score changes before and after, per heuristic: Navigation, Information Hierarchy, Feedback Visibility, Error Prevention and Interaction Efficiency" loading="lazy"><figcaption>Sub-score changes, per heuristic</figcaption></div>
+          <div class="dash-shot"><img src="/_blob/cd9e5dfc927269b084766596a224f291" alt="UX Score Trends dashboard: latest score 92, a ten point upward trend, 22 analyses run and an average score of 79" loading="lazy"><figcaption>Score trend, across all analyses</figcaption></div>
+        </div>
+        <div class="ver"><h3>Learning layer</h3><p>The newest layer: the system stops just suggesting and validating fixes, and starts learning from the outcomes it has already recorded.</p><ul><li>Learning Insights surfacing the most impactful heuristic, the most improved KPI and the most common issue, auto-generated from every past analysis</li><li>Confidence scores grounded in historical validation success, not a model's guess</li><li>Heuristic performance trends, tracking which categories of fix consistently work</li></ul>
+          <p>No complex ML here, just meaningful aggregation over real UX outcomes.</p>
+          <div class="dash-shot"><img src="/_blob/3a7da1d472cdf38c785465000e3d993d" alt="Learning Insights panel: patterns discovered from 22 analyses, surfacing the most impactful heuristic, most improved KPI and most common issue" loading="lazy"><figcaption>Learning insights, from 22 analyses</figcaption></div>
+          <div class="dash-shot"><img src="/_blob/fbd5acb5f58436407ce179f2598c095d" alt="Sub-score trend lines over time for Navigation, Hierarchy, Feedback, Error Prevention and Efficiency" loading="lazy"><figcaption>Per-heuristic performance trends</figcaption></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>Engineering</h2><div class="body">
+      <p>The engine runs on a <strong>secure multi-user architecture</strong> with authentication, per-user data isolation and row-level security, so each team's audits, tasks and KPIs stay theirs.</p>
+    </div></div>
+
+    <a class="nextp" href="#carerhythm"><div><span class="mono">Next project</span><b>CareRhythm</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ CARERHYTHM ============ -->
+<article class="page" id="p-carerhythm" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Runner-up · Most Innovative Idea</span><span class="chip">UCD HCI Hackathon</span><span class="chip">One-day sprint</span></div>
+      <h1>CareRhythm: a mirror, <span class="serif">not a monitor.</span></h1>
+      <p class="sum">It takes most people about three weeks after moving away to lose the habit of calling home. CareRhythm is a small ambient device that sits on your shelf and reflects the health of your care rhythms through light, so you notice the drift before the guilt does.</p>
+    </header>
+    <div class="pg-visual">
+      <svg viewBox="0 0 1000 500" role="img" aria-label="The CareRhythm device, shaped like the real 3D-printed prototype, glowing on a shelf in a dim room">
+        <defs>
+          <linearGradient id="pg-cr-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1728"/><stop offset="1" stop-color="#100D17"/></linearGradient>
+          <radialGradient id="pg-cr-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3C77A" stop-opacity=".32"/><stop offset=".6" stop-color="#F3C77A" stop-opacity=".08"/><stop offset="1" stop-color="#F3C77A" stop-opacity="0"/></radialGradient>
+          <filter id="pg-cr-blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+          <linearGradient id="pg-cr-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#332948"/><stop offset="1" stop-color="#231A34"/></linearGradient>
+          <linearGradient id="pg-cr-shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EFFA"/><stop offset="1" stop-color="#D9D2E8"/></linearGradient>
+          <filter id="pg-cr-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".5"/></filter>
+          <linearGradient id="pg-cr-vig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <rect width="1000" height="500" fill="url(#pg-cr-wall)"/>
+        <rect x="0" y="0" width="1000" height="500" fill="url(#pg-cr-vig)"/>
+        <circle cx="500" cy="258" r="235" class="orb-glow cr-glow" fill="url(#pg-cr-halo)" filter="url(#pg-cr-blur)"/>
+        <ellipse cx="500" cy="370" rx="310" ry="17" fill="#000" opacity=".4"/>
+        <g filter="url(#pg-cr-shadow)"><rect x="170" y="356" width="660" height="18" rx="5" fill="url(#pg-cr-wood)" stroke="#3A2A66"/></g>
+        <g transform="translate(500 358) scale(1.45) translate(-500 -358)">
+          <g filter="url(#pg-cr-shadow)">
+            <path d="M500 224 Q588 228 590 282 Q592 328 572 348 Q552 358 500 358 Q448 358 428 348 Q408 328 410 282 Q412 228 500 224 Z" fill="url(#pg-cr-shell)" stroke="#3A2A66" stroke-width="2"/>
+            <path d="M422 248 Q500 228 578 248" fill="none" stroke="#3A2A66" stroke-width="1.5" opacity=".45"/>
+            <rect x="384" y="276" width="34" height="15" rx="7.5" fill="url(#pg-cr-shell)" stroke="#3A2A66" stroke-width="1.5"/>
+            <circle cx="380" cy="283.5" r="12" fill="#1B1726" stroke="#3A2A66" stroke-width="1.5"/>
+            <circle cx="380" cy="283.5" r="4" fill="#443A5E"/>
+          </g>
+          <rect x="446" y="258" width="108" height="80" rx="20" class="orb-glow cr-core" fill="#F3C77A" stroke="#C98F4A" stroke-width="2"/>
+          <ellipse cx="476" cy="280" rx="17" ry="12" fill="#FFE9BE" opacity=".5"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#5D5670" letter-spacing="1"><text x="200" y="398">NO SCREEN · NO ALERTS · NOTHING LEAVES HOME</text></g>
+        <text x="40" y="460" fill="#8E86A4" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1" class="cr-lbl">RHYTHMS ARE HEALTHY</text>
+      </svg>
+    </div>
+
+    <div class="pg-sec"><h2>The problem</h2><div class="body">
+      <p><strong>"How might we design intelligent systems for intentional, human engagement in the fostering of care in everyday life?"</strong></p>
+      <p>Not a better app. Not automated care. Something harder: intelligence that makes you more present, not less.</p>
+      <div class="stat-row">
+        <div><b>3 weeks</b><span>average before someone's first call home after relocating</span></div>
+        <div><b>67%</b><span>of young adults say they feel guilty about losing touch</span></div>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>The person</h2><div class="body">
+      <p>We built around Jone. She's 24, three months into a graduate programme in Dublin, living in a shared house in a new area. Her family are in a different time zone. She isn't disconnected by choice; life just filled up. Calls get pushed to "later", weeks pass quietly, and the guilt arrives bigger than it needs to be.</p>
+      <p class="pull">"I kept meaning to call mum on Sunday. By the time the day was over I realised I'd been gone three weeks without a proper conversation. I didn't even notice it happening."<br><span style="font-family:var(--mono);font-style:normal;font-size:13px;color:var(--mute)">&ndash; Jone, week 8 in Dublin</span></p>
+      <p>Routines like this quietly support belonging and self-respect. When they slip, the loss cascades, and by the time it's visible, it already feels too big to fix with a text.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>The answer</h2><div class="body">
+      <p>CareRhythm glows in one of three states. Tap one to preview it.</p>
+      <div class="states">
+        <button type="button" data-cr="0" aria-pressed="false" style="all:unset;cursor:pointer"><div><i style="background:#6FA8FF;color:#6FA8FF"></i><b>Blue</b><span>Connection is fading</span></div></button>
+        <button type="button" data-cr="1" aria-pressed="true" style="all:unset;cursor:pointer"><div><i style="background:#F3C77A;color:#F3C77A"></i><b>Yellow</b><span>Rhythms are healthy</span></div></button>
+        <button type="button" data-cr="2" aria-pressed="false" style="all:unset;cursor:pointer"><div><i style="background:#FF9A5A;color:#FF9A5A"></i><b>Orange</b><span>Something has gone too quiet</span></div></button>
+      </div>
+      <p>No screen, no alerts, and no data leaves your home. You notice it the way you notice a room getting darker, and you decide what to do next.</p>
+      <div class="triptych">
+        <figure><img src="/_blob/bf4c5469aa9f9fe73b4c3a8493683253" alt="The real 3D-printed CareRhythm device glowing blue" loading="lazy"><figcaption>Blue · fading</figcaption></figure>
+        <figure><img src="/_blob/3df8db1b11f3b619ebc39ed8d9bfeab0" alt="The real 3D-printed CareRhythm device glowing amber" loading="lazy"><figcaption>Yellow · healthy</figcaption></figure>
+        <figure><img src="/_blob/063955271c1b843de8219a22e58978ad" alt="The real 3D-printed CareRhythm device glowing orange" loading="lazy"><figcaption>Orange · too quiet</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>In one day</h2><div class="body">
+      <ul class="pts">
+        <li><b>Built and 3D-printed a working prototype</b> in the MakerSpace: an RGB LED with three real colour states inside a printed shell</li>
+        <li><b>Designed the full app experience</b> end to end in Figma</li>
+        <li><b>Mapped Jone's journey</b> across an illustrated storyboard</li>
+        <li><b>Created the app icon</b> that became the visual heart of the project</li>
+      </ul>
+      <div class="dash-shot"><img src="/_blob/888001f554d006879ac7844983a3faa9" alt="The CareRhythm shell mid-print on a Prusa MK4S in the MakerSpace" loading="lazy"><figcaption>Printing the shell, MakerSpace</figcaption></div>
+      <div class="dash-shot"><img src="/_blob/5fc969b74ce42a6d20f0b689d76db640" alt="A twelve-panel illustrated storyboard tracing Jone's journey from the arrival to the rhythm holding, captioned frame by frame" loading="lazy"><figcaption>Jone's journey, frame by frame</figcaption></div>
+      <figure class="icon-shot"><img src="/_blob/3a9e175d20e0393b0785b098b42179fa" alt="The CareRhythm app icon: a warm, sleepy-eyed robot face"><figcaption>The app icon</figcaption></figure>
+    </div></div>
+
+    <a class="nextp" href="#medpassport"><div><span class="mono">Next project</span><b>Medical Passport</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ MEDICAL PASSPORT ============ -->
+<article class="page" id="p-medpassport" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">AdvanceHealth Hackathon</span><span class="chip">Trinity Innovation &amp; Enterprise</span><span class="chip">24 hours</span></div>
+      <h1>Medical Passport: <span class="serif">scan and treat.</span></h1>
+      <p class="sum">A secure, scannable digital travel card that lets dialysis patients carry their verified medical records across borders. Built at Ireland's first student-led HealthTech and MedTech hackathon.</p>
+    </header>
+
+    <div class="pg-sec"><h2>The room</h2><div class="body">
+      <p>I was the business and design student in a room full of engineers and medical students. We started with blank whiteboards, nervous energy and no idea what problem we were solving.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>The spark</h2><div class="body">
+      <p>Then a teammate shared a real experience from a nephrology clinic: a dialysis patient whose dream of travelling the world was buried under weeks of fragmented paperwork, frantic phone calls and a healthcare system that simply wasn't built around human lives.</p>
+      <div class="dash-shot no-border"><img src="/_blob/0dfec69df0381ed12928f008b55b63fc" alt="Illustrated three-panel story: a dialysis patient worried about getting treatment in Madrid for a wedding, a frantic call about certification taking seven days, and a doctor abroad distrusting her handwritten records" loading="lazy"></div>
+      <p class="pull">The room went silent. And then we built.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>The product</h2><div class="body">
+      <p><strong>Medical Passport</strong> gives dialysis patients a verified, scannable record they can carry anywhere. No more endless paperwork or frantic calls between clinics. A clinic abroad scans the card and can treat.</p>
+      <p>Under the hood, it applies the <strong>FHIR and HL7 healthcare interoperability standards</strong>, which I picked up during the 24 hours with no prior exposure to either framework.</p>
+      <div class="trio">
+        <figure><img src="/_blob/6df0ba53cd637db82e24e3431958431b" alt="Transfer Requirements checklist for Hospital La Paz Madrid" loading="lazy"><figcaption>Transfer requirements</figcaption></figure>
+        <figure><img src="/_blob/d489da335b8de71f8603fae08912458f" alt="PPSN number entry and OTP verification screen" loading="lazy"><figcaption>PPSN verification</figcaption></figure>
+        <figure><img src="/_blob/06f65d2ff243fe9c46bc2dae050b80e2" alt="Access QR code screen valid for 24 hours" loading="lazy"><figcaption>The scannable access code</figcaption></figure>
+      </div>
+    </div></div>
+
+    <a class="nextp" href="#giveagold"><div><span class="mono">Next project</span><b>Give (A) Gold</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ GIVE (A) GOLD ============ -->
+<article class="page" id="p-giveagold" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Ireland AI Filmmaking Hackathon V2</span><span class="chip">48 hours</span><span class="chip">Screened at The Savoy, Dublin</span></div>
+      <h1>Give (A) Gold: prompts as <span class="serif">design work.</span></h1>
+      <p class="sum">Two broke European immigrants in Dublin chase a leprechaun down a rainbow road to escape crushing rent, and learn that greed costs more than €1,200 a month.</p>
+      <dl class="facts pg-facts"><div><dt>My role</dt><dd>Creative direction · prompts · production design</dd></div><div><dt>Tools</dt><dd>Claude · Wan AI · fal.ai · ElevenLabs</dd></div><div><dt>Team 13</dt><dd>José Herrera, Ruth Alonso Fernández, Antonella Jacob &amp; me</dd></div></dl>
+    </header>
+
+    <div class="pg-visual"><img src="/_blob/f65366175ad35582862c5e42001d2c22" alt="The yellow Fiat 500 driving down a rainbow road flanked by giant tentacles rising from the sea" loading="lazy"></div>
+
+    <div class="pg-sec"><h2>The brief</h2><div class="body">
+      <p>19 films, 100 filmmakers, 48 hours in Dublin. The hackathon, run by Give(a)Go and Napkin Creative Agency at Dogpatch Labs, gave each team a weekend to make a 2–5 minute film from scratch. The only hard rule: AI had to be used meaningfully in production. None of us were filmmakers, and that mattered less than we expected.</p>
+      <p>We landed on a Pixar-style comedy with three characters and five scenes: playful on the surface, grounded in something every immigrant in Dublin knows, the rent. The two leads, Jose and Antonella, are named after our own team.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>How I built the production</h2><div class="body">
+      <p>Using Claude as a creative partner, I built a <strong>production bible</strong>: logline and character profiles locked to Pixar-style reference designs, a scene-by-scene shot list with a prompt for every shot, voiceover scripts and sound notes for ElevenLabs, and a consistency guide so the characters looked the same from shot to shot.</p>
+      <p>From there, Claude wrote the prompts, Wan AI generated the footage, fal.ai handled effects and transitions, ElevenLabs produced voice and sound, and we assembled it all in post.</p>
+      <div class="cast">
+        <figure><img src="/_blob/bd184d460b275d401340766f793a5499" alt="Jose character design"><figcaption>Jose</figcaption></figure>
+        <figure><img src="/_blob/bab12059cc9664f1a5ff620089b106de" alt="Antonella character design"><figcaption>Antonella</figcaption></figure>
+        <figure><img src="/_blob/cdf81b782092164bf283ac63c8bd3507" alt="The leprechaun character design"><figcaption>The leprechaun</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>What the prompts taught me</h2><div class="body">
+      <p>The prompts changed four times in a day, each time because something wasn't working.</p>
+      <ol class="steps" style="margin-top:0">
+        <li><b>Long &amp; detailed</b><span>Muddier results.</span></li>
+        <li><b>Short &amp; crisp</b><span>Better, almost immediately.</span></li>
+        <li><b>Storyboard-accurate</b><span>Tied to a frame, so shots started to cut together.</span></li>
+        <li><b>Tool-specific</b><span>Wan AI and fal.ai read the same words differently.</span></li>
+      </ol>
+      <p style="margin-top:18px">Shorter and more precise beat longer and more descriptive every time. It's close to how I approach UX writing: say less, but make it exact.</p>
+      <div class="shots">
+        <figure><img src="/_blob/ed2c297de290f1bf3e99caf5b28d0114" alt="The leprechaun chasing the car down the rainbow road on a glowing motorbike"><figcaption>The leprechaun gives chase</figcaption></figure>
+        <figure><img src="/_blob/43d180504d104bcb619cc434b040f1e8" alt="The car driving between giant tentacles and bubbles on the rainbow road"><figcaption>The rainbow road turns strange</figcaption></figure>
+        <figure><img src="/_blob/318936033113ccf9099947fecf0f8d5f" alt="A dragon breathing fire at the car"><figcaption>Then a dragon</figcaption></figure>
+        <figure><img src="/_blob/d9c6276c5eaca2d16db5ae27e3c0d7cb" alt="Jose and Antonella's shocked faces through the cracked windshield"><figcaption>The crash</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>What I took away</h2><div class="body">
+      <ul class="pts">
+        <li><b>Knowing when to scope down</b> was our most useful creative decision. The best idea on paper isn't always the one you can finish.</li>
+        <li><b>Prompt engineering is design work:</b> iterate, test against a reference, cut whatever doesn't earn its place.</li>
+        <li><b>The tools weren't the hard part.</b> Making something people actually wanted to watch was.</li>
+      </ul>
+    </div></div>
+
+    <a class="nextp" href="#hrv"><div><span class="mono">Next: research</span><b>Adaptive Mixed Reality Interface</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ HRV ============ -->
+<article class="page" id="p-hrv" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#research">← All research</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Research</span><span class="chip">UCD Virtual Reality Lab</span><span class="chip">Sept 2025–present</span><span class="st prog">Under review · CHI 2027</span></div>
+      <h1>An interface that adapts to <span class="serif">how you feel.</span></h1>
+      <p class="sum">A physiologically adaptive mixed reality interface, supervised by Dr Abraham Campbell at the UCD Virtual Reality Lab.</p>
+      <dl class="facts pg-facts"><div><dt>Status</dt><dd>Under conference review</dd></div></dl>
+    </header>
+    <div class="pg-visual">
+      <svg viewBox="0 0 1000 500" role="img" aria-label="Headset view of a floating interface that simplifies itself under cognitive load">
+        <defs>
+          <radialGradient id="vg2" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#2A2140"/><stop offset=".6" stop-color="#1A1526"/><stop offset="1" stop-color="#0D0B14"/></radialGradient>
+          <clipPath id="lens2"><rect x="120" y="40" width="760" height="300" rx="150"/></clipPath>
+          <radialGradient id="hrv-vignette" cx="50%" cy="45%" r="60%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+          <filter id="hrv-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".5"/></filter>
+        </defs>
+        <rect width="1000" height="500" fill="#0D0B14"/>
+        <g filter="url(#hrv-shadow)"><rect x="120" y="40" width="760" height="300" rx="150" fill="url(#vg2)" stroke="#3A2A66" stroke-width="2"/></g>
+        <rect x="146" y="66" width="708" height="248" rx="126" fill="none" stroke="#443A5E" stroke-width="1" opacity=".5"/>
+        <g clip-path="url(#lens2)">
+          <g stroke="#2A2438"><path d="M120 280 H880 M120 250 H880"/><path d="M500 340 L300 280 M500 340 L700 280 M500 340 L500 280 M500 340 L150 280 M500 340 L850 280"/></g>
+          <g opacity=".5"><circle cx="260" cy="120" r="60" fill="#9B6BFF" fill-opacity=".08"/><circle cx="740" cy="110" r="70" fill="#C9B2FF" fill-opacity=".06"/></g>
+          <g class="hud" id="hud" font-family="JetBrains Mono, monospace" font-size="12">
+            <rect x="398" y="82" width="204" height="226" rx="16" fill="#0C0A12" fill-opacity=".78" stroke="#3A2A66"/>
+            <rect x="398" y="82" width="204" height="28" rx="16" fill="#1B1726" fill-opacity=".9"/>
+            <circle cx="414" cy="96" r="3" fill="#8FE3BE"/>
+            <text x="424" y="100" fill="#8E86A4" font-size="9.5" letter-spacing="1">TASK · STEP 1</text>
+            <g class="hud-panel"><rect x="416" y="122" width="168" height="26" rx="7" fill="#9B6BFF"/><text x="428" y="139" fill="#0C0A12">Step one</text></g>
+            <g class="hud-panel"><rect x="416" y="154" width="168" height="26" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="428" y="171" fill="#CFC8E4">Step two</text></g>
+            <g class="hud-panel hud-extra"><rect x="416" y="186" width="168" height="26" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="428" y="203" fill="#CFC8E4">Step three</text></g>
+            <g class="hud-panel hud-extra"><rect x="416" y="218" width="168" height="26" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="428" y="235" fill="#CFC8E4" font-size="10.5">Step four</text></g>
+            <g class="hud-panel hud-extra"><rect x="416" y="250" width="168" height="26" rx="7" fill="#1B1726" stroke="#3A2A66"/><text x="428" y="267" fill="#CFC8E4">Step five</text></g>
+          </g>
+          <rect x="120" y="40" width="760" height="300" fill="url(#hrv-vignette)"/>
+        </g>
+        <g transform="translate(500 40)" opacity=".9"><rect x="-56" y="-14" width="112" height="16" rx="8" fill="#1B1726" stroke="#3A2A66"/><circle cx="-2" cy="-6" r="3" fill="#8FE3BE"/></g>
+        <text x="40" y="386" fill="#5D5670" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1">PHYSIOLOGICAL SENSOR</text>
+        <text id="hud-label" x="960" y="386" text-anchor="end" fill="#C9B2FF" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1">BASELINE STATE</text>
+        <polyline id="hrv" fill="none" stroke="#9B6BFF" stroke-width="2" stroke-linejoin="round" points=""/>
+      </svg>
+    </div>
+
+    <div class="pg-sec"><h2>Full write-up</h2><div class="body">
+      <p>The full write-up is below, it's just locked while this is under conference review, so the method, data and findings stay out of reach until that process finishes.</p>
+      <div class="hrv-lock" role="img" aria-label="Blurred preview of the full HRV case study write-up, locked pending conference review">
+        <img src="/_blob/5fc6133727a65365d3f72bdb6fb21c0a" alt="" loading="lazy">
+        <div class="hrv-lock-overlay">
+          <svg class="hrv-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <p>Locked pending conference review.</p>
+          <a class="btn primary" href="mailto:ananyachandraker02@gmail.com?subject=Request%20to%20view%20the%20HRV%20case%20study">Request access</a>
+        </div>
+      </div>
+    </div></div>
+
+    <a class="nextp" href="#youtube"><div><span class="mono">Next: research</span><b>Platform Algorithm Audit: YouTube "Apartment Hunting"</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ YOUTUBE ============ -->
+<article class="page" id="p-youtube" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#research">← All research</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Research</span><span class="chip">Digital Research Methods · UCD</span><span class="chip">3 weeks · Feb–Apr 2026</span></div>
+      <h1>What YouTube shows you when you search <span class="serif">"apartment hunting".</span></h1>
+      <p class="sum">Most people assume search results reflect what's out there. They don't. Every result is a decision the algorithm made about what counts as relevant, whose experience gets surfaced and what gets buried.</p>
+      <dl class="facts pg-facts"><div><dt>Window</dt><dd>13 consecutive days</dd></div><div><dt>Data</dt><dd>Top 10 daily · 6 unique videos</dd></div><div><dt>Tools</dt><dd>YouTube Data Tools · RankFlow</dd></div><div><dt>Analysis</dt><dd>NotebookLM · Sheets</dd></div></dl>
+    </header>
+    <div class="pg-visual auto-h">
+      <img src="/_blob/1201b42165e34ded251abe906ae959c5" alt="RankFlow chart tracking the top 10 video titles for &quot;apartment hunting&quot; across 13 consecutive days, showing an evergreen tutorial holding the top rank while vlogs rise and fall" loading="lazy">
+    </div>
+
+    <div class="pg-sec"><h2>Method</h2><div class="body">
+      <p>I searched the same query at the same time every day for <strong>13 consecutive days</strong> and logged the top 10 results into two datasets: titles and views, and channels and subscribers. RankFlow visualised how rankings moved over time.</p>
+      <p>For the qualitative layer, I took the top two videos each day (28 URLs, 6 unique videos) and ran two separate NotebookLM sessions, one on transcripts only and one on the RankFlow visualisations only. Keeping them apart let me draw independent conclusions before combining them.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>A catch worth naming</h2><div class="body">
+      <p>One video showed around <strong>48.5 million views</strong>, wildly outside the range of everything else. It was a viral short-form clip amplified far beyond its intended audience, not genuinely popular apartment-hunting content. Rather than let it skew the analysis, I documented it separately as a "platform vernacular event", removed it from both datasets and re-ran the visualisations clean.</p>
+      <figure class="dash-shot">
+        <img src="/_blob/f288a635c7b632e13ddb832fe5066963" alt="RankFlow chart of raw view counts showing the 48.5 million-view outlier spiking on day 06/03, before it was removed from the analysis" loading="lazy">
+        <figcaption>The outlier, before I pulled it out of the dataset</figcaption>
+      </figure>
+    </div></div>
+
+    <div class="pg-sec"><h2>What I found</h2><div class="body">
+      <div class="cards3">
+        <div><span class="mono">Ranking</span><b>Stability beats spikes</b><span>The most consistently top-ranked video was an evergreen tutorial on rental traps and lease negotiation. It never spiked; it just held. Personal moving-diary vlogs rose and fell with their creators' posting activity.</span></div>
+        <div><span class="mono">Channels</span><b>Subscribers didn't predict rank</b><span>Smaller, relatable niche channels regularly outranked larger generalist ones for this query.</span></div>
+        <div><span class="mono">Unexpected</span><b>Platform labour</b><span>Creators described housing needs in terms of their YouTube work: natural light for filming, thick walls for streaming. One considered hiding her profession from landlords.</span></div>
+        <div><span class="mono">Gap</span><b>No affordable housing</b><span>Every city was a high-cost global hub (Vienna, LA, NYC, Tokyo), with budgets of $2,500–$6,000 a month, across all 13 days.</span></div>
+      </div>
+      <figure class="dash-shot">
+        <img src="/_blob/3f041d9aa60d3f9c4b9c728da3118ae1" alt="RankFlow chart tracking channel rank by subscriber count over the 13-day window, showing smaller niche channels regularly outranking larger generalist ones" loading="lazy">
+        <figcaption>Channel rank by subscribers: size didn't win</figcaption>
+      </figure>
+    </div></div>
+
+    <div class="pg-sec"><h2>What this means</h2><div class="body">
+      <p>Platforms like YouTube are often treated as neutral search tools. For housing information, at least, they aren't. What ranks well is optimised for engagement, not accuracy or representation, so someone looking for realistic, budget-conscious renting advice may find very little that speaks to their situation.</p>
+      <p class="pull">The results reflected what creators need to keep making content about renting, not just what renters need.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>What I'd do differently</h2><div class="body">
+      <ul class="pts">
+        <li><b>Extend the window to 30+ days</b> to check whether the early-March reshuffle was a pattern or a one-off</li>
+        <li><b>Run the query in other languages,</b> since ranking cultures likely differ outside English-language markets</li>
+        <li><b>Pair the audit with user research</b> to see how well what people find matches what they need</li>
+      </ul>
+    </div></div>
+
+    <a class="nextp" href="#memfusion"><div><span class="mono">Next: research</span><b>MemFusion-Tformer</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ MEMFUSION-TFORMER ============ -->
+<article class="page" id="p-memfusion" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#research">← All research</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Research</span><span class="chip">Research internship · MNIT Jaipur</span><span class="chip">First author</span><span class="st acc">Accepted · IEEE CICN 2025 &amp; IEEE iMETA 2025</span></div>
+      <h1>Teaching a city's traffic signals to <span class="serif">see congestion coming.</span></h1>
+      <p class="sum">MemFusion-Tformer forecasts road-by-road congestion across Jaipur by fusing a Graph Attention Network's sense of <strong>where</strong> traffic spreads with a Sliding-Window Transformer's sense of <strong>when</strong> it builds, then feeds those forecasts straight into a Unity digital twin that adjusts real traffic-signal timing. Built during a research internship at MNIT Jaipur under the Government of India's AMRUT urban-renewal mission.</p>
+      <dl class="facts pg-facts"><div><dt>Dataset</dt><dd>97,628 records · 178,651 segments</dd></div><div><dt>Sources</dt><dd>TomTom · Google Maps · OSM</dd></div><div><dt>Model</dt><dd>GAT + Sliding-Window Transformer</dd></div><div><dt>Fusion</dt><dd>Spatial cross-attention</dd></div></dl>
+    </header>
+    <div class="pg-visual auto-h">
+      <img src="/_blob/0446b7cb21deb9cb89b06067199e03c3" alt="System architecture flowchart of the traffic data pipeline: raw dataset, encoding and cleaning, feature engineering, road graph network, GAT embeddings, sliding window generation, transformer regression, predicted congestion factor" loading="lazy">
+    </div>
+
+    <div class="pg-sec"><h2>The problem</h2><div class="body">
+      <p>Most congestion models score every road segment on its own, from a flat table of speed and vehicle counts at one moment in time. That throws away exactly what makes congestion dangerous: it <strong>spreads</strong>. A blockage on one segment backs up onto the ones feeding it, and traffic conditions a few minutes ago shape what happens next far more than any single snapshot can show. A model that can't see the road graph or the recent past can't see congestion coming, it can only report it after the fact.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Data &amp; feature engineering</h2><div class="body">
+      <p>The dataset covers <strong>178,651 segments</strong> of Jaipur's road network (97,628 structured records), pulled from TomTom, Google Maps and OpenStreetMap and spatially aligned with GeoJSON. Missing values were filled by nearest-neighbour interpolation, categoricals label-encoded, and z-score outliers removed.</p>
+      <p>From the raw fields I engineered three composite signals, combined into a single <strong>Congestion Factor</strong>: <strong>Traffic Density</strong> (vehicles per metre of road), <strong>Flow Density</strong> (vehicle count normalised by both length and speed limit) and <strong>Delay Ratio</strong> (length over speed limit, a proxy for ideal-conditions travel time). A log transform tamed its skew before min-max scaling everything to [0,1].</p>
+      <div class="shots">
+        <figure><img src="/_blob/d71945dafb80902c8947995ba9cca8a5" alt="Traffic data visualised on a basemap of the study area, road segments overlaid on the street network" loading="lazy"><figcaption>Segments mapped onto the live street network</figcaption></figure>
+        <figure><img src="/_blob/1664d2d99ec5cee2709644e489273f78" alt="Visualization of speed limits across road segments in the dataset" loading="lazy"><figcaption>Speed limit, one of the raw per-segment features</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>Architecture</h2><div class="body">
+      <p>Two encoders read the data in parallel. A <strong>two-layer Graph Attention Network</strong> treats the road network as a graph, 178,651 nodes and roughly 893,000 edges built from spatial proximity, and learns which neighbouring segments actually influence a given one, producing a 16-dimensional spatial embedding per segment. A <strong>Sliding-Window Transformer Encoder</strong> reads short windows of recent traffic snapshots (window size 5) to capture how conditions are trending, rather than scoring a single frozen moment.</p>
+      <p>A segment's latitude/longitude is projected into a <strong>spatial query</strong>, which drives a <strong>multi-head cross-attention</strong> step over the temporal memory, letting the model weigh recent timesteps differently depending on where in the network a segment sits. The fused representation passes through a regression head trained with <strong>Huber loss</strong> (quadratic near zero, linear on outliers, so a handful of extreme segments can't dominate training) to output a single continuous <strong>Congestion Factor</strong> per segment.</p>
+      <figure class="dash-shot">
+        <img src="/_blob/0076322f235ec0475a22bae9d792a80e" alt="Cleaned road graph network of the first thousand nodes, showing spatial adjacency between road segments" loading="lazy">
+        <figcaption>The cleaned road graph the GAT trains on (first 1,000 nodes)</figcaption>
+      </figure>
+    </div></div>
+
+    <div class="pg-sec"><h2>Results</h2><div class="body">
+      <p>Evaluated against held-out segments, the model explains almost all of the variance in congestion severity:</p>
+      <div class="stat-row"><div><b>0.9967</b><span>R²</span></div><div><b>1.43%</b><span>MAPE</span></div><div><b>0.0089</b><span>MAE</span></div><div><b>0.0110</b><span>RMSE</span></div><div><b>2.79%</b><span>SMAPE</span></div></div>
+      <figure class="dash-shot">
+        <img src="/_blob/ea24bcd30f2520467dbccecd476d48e8" alt="Feature correlation heatmap showing strong correlations between road length, density and the engineered Congestion Factor" loading="lazy">
+        <figcaption>Feature correlation heatmap</figcaption>
+      </figure>
+    </div></div>
+
+    <div class="pg-sec"><h2>Into a digital twin</h2><div class="body">
+      <p>The predictions aren't just a research metric, they drive a <strong>Unity-built digital twin</strong> of Jaipur's road network (built on Unity's CITY module). Predicted congestion factors adjust green-light duration at modelled intersections in a closed feedback loop, with the live simulation feeding fresh conditions back into the forecast. The same pipeline is built to support ambulance routing and broader smart-city traffic management.</p>
+      <div class="shots">
+        <figure><img src="/_blob/0b84b876f0bbc718b8203b9fd0c72abd" alt="Unity digital twin of Jaipur's road network, overhead view of the modelled city with roads, roundabouts and buildings" loading="lazy"><figcaption>The modelled road network, Unity editor view</figcaption></figure>
+        <figure><img src="/_blob/50b1af642e92d4bfa5c1b0b9e295f1d0" alt="Street-level view inside the Unity digital twin, showing a signalled intersection with simulated traffic" loading="lazy"><figcaption>A simulated intersection with live traffic</figcaption></figure>
+        <figure><img src="/_blob/578b7a80da2e544cca0fff9d527a7f3f" alt="A modelled roundabout inside the Unity digital twin with a vehicle circulating" loading="lazy"><figcaption>One of the modelled roundabouts</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>Where it's headed</h2><div class="body">
+      <p>Alongside the accepted traffic model, I prototyped an extended version that adds a parallel <strong>medical-emergency pipeline</strong>: encoding ambulance type, severity and location, then fusing it with the traffic embeddings through a second cross-attention step to additionally output a <strong>Priority Score</strong> and a discrete <strong>Congestion Level</strong>, so the system could flag which congested segments matter most to an active emergency, not just which are busiest. That version is still a working prototype rather than part of the published, evaluated model above, and it's the direction I'd take this next.</p>
+    </div></div>
+
+    <a class="nextp" href="#aed"><div><span class="mono">Back to case studies</span><b>AED Wayfinding System</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+
+<!-- ============ LENS STUDIO GUIDE ============ -->
+<article class="page" id="p-beyond1life" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <header class="pg-head">
+      <div class="case-meta"><span class="chip hot">Web platform · BTech</span><span class="chip">Group project</span><span class="chip">Open source</span></div>
+      <h1>Beyond 1 Life: matching donors <span class="serif">to the people waiting.</span></h1>
+      <p class="sum">A blood and organ donation management system built for my BTech, open-sourced so other teams can build on it. It gives donors and recipients a shared home: a donor/recipient database, communication tools and the logistics layer underneath, from scheduling to transport to storage, so a donation doesn't stall between the decision to give and the moment it actually reaches someone.</p>
+      <dl class="facts pg-facts"><div><dt>Stack</dt><dd>JavaScript · PHP</dd></div><div><dt>Markup</dt><dd>HTML5 · CSS3</dd></div><div><dt>Built</dt><dd>BTech, group project</dd></div></dl>
+    </header>
+    <div class="pg-visual auto-h"><img src="/_blob/75b4a1e7a0595f920946ed1a3274067b" alt="Beyond-1-Life homepage: Blood-Organ Donation Management System, with a welcome message on streamlining donor and recipient coordination, and an illustration of people donating blood and organs under falling donation parachutes" loading="lazy"></div>
+
+    <div class="pg-sec"><h2>The problem</h2><div class="body">
+      <p>Donating blood or an organ is one of the most selfless things a person can do, but the system around that act is not simple. Matching the right donor to the right recipient, tracking who is on a waiting list, and getting a donation through scheduling, transport and storage without it going to waste all take real coordination, usually spread across several organisations that don't share one system. Beyond 1 Life is a single platform that tries to hold that whole chain together.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>What it does</h2><div class="body">
+      <ul class="pts">
+        <li><b>Donor and recipient database</b> as the shared source of truth for who is giving and who is waiting</li>
+        <li><b>Matching</b> that connects donors to the patients who need what they're giving</li>
+        <li><b>Communication tools</b> so donors, recipients and coordinating organisations aren't working from separate threads</li>
+        <li><b>Logistics management</b> covering scheduling, transport and storage once a match is made</li>
+      </ul>
+      <p>The site itself is built around that chain: a Home page introduces the mission, Services lays out what the platform coordinates, FAQ's answer the basic "what is blood / what are organs / what is organ donation" questions newcomers actually have, and Contact and About cover the rest.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Making the stakes human</h2><div class="body">
+      <p>Numbers on a waiting list are easy to scroll past. Beyond 1 Life's homepage carries two testimonial carousels, Happy Blood Donors and Happy Organ Donors, built so a visitor meets the people behind the statistic before they meet the statistic itself.</p>
+      <div class="shots">
+        <div class="dash-shot"><img src="/_blob/569d0e7f18584b03307cbf8b4a453d4c" alt="Happy Blood Donors testimonial carousel: Sarah says she feels proud to donate blood, Michael says it's a privilege to give back" loading="lazy"><figcaption>Happy Blood Donors</figcaption></div>
+        <div class="dash-shot"><img src="/_blob/ff215e7db50b6dc1dca8e311ccc5f1df" alt="Happy Organ Donors testimonial carousel: Chris registered as an organ donor to leave a legacy, Maanik's loved one received a life-saving transplant" loading="lazy"><figcaption>Happy Organ Donors</figcaption></div>
+      </div>
+    </div></div>
+
+    <div class="pg-sec"><h2>Keeping the scale visible</h2><div class="body">
+      <p>A running counter sits on the homepage, tallying blood donated, organs donated and the size of the waiting list, so the scale of the need and the scale of the response stay visible on the same screen rather than buried in a report.</p>
+      <div class="dash-shot"><img src="/_blob/148891503b44a6b4f687b7be6656d76e" alt="Homepage stat counters: blood donated, organ donated and waiting list, each as a live running total" loading="lazy"><figcaption>Blood donated · organ donated · waiting list</figcaption></div>
+    </div></div>
+
+    <div class="pg-sec"><h2>Why open source</h2><div class="body">
+      <p>Donation coordination is exactly the kind of problem no single team should have to solve alone. Beyond 1 Life is released as an open-source JavaScript, PHP, HTML5 and CSS3 codebase so other organisations or student teams can take the matching and logistics layer and adapt it to their own donor network instead of starting from zero.</p>
+    </div></div>
+
+    <a class="nextp" href="#lensstudio"><div><span class="mono">Next: other work</span><b>Lens Studio Beginners' Guide</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+<!-- ============ LENS STUDIO ============ -->
+<article class="page" id="p-lensstudio" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#work">← All work</a>
+    <div class="pg-head-split">
+      <header class="pg-head">
+        <div class="case-meta"><span class="chip hot">AR · Documentation</span><span class="chip">Independent project</span><span class="chip">Notion</span></div>
+        <h1>Learning Lens Studio by <span class="serif">writing it down.</span></h1>
+        <p class="sum">A from-scratch Notion guide to Snapchat's Lens Studio, written as I learned it: every panel, every effect, documented the way I wished someone had documented it for me. I used it to build and publish my own AR filter, the Headspin Tiara.</p>
+        <dl class="facts pg-facts"><div><dt>Format</dt><dd>Notion guide</dd></div><div><dt>Covers</dt><dd>Console · effects · publishing</dd></div><div><dt>Shipped</dt><dd>Headspin Tiara Lens</dd></div></dl>
+      </header>
+      <div class="pg-visual">
+        <img src="/_blob/e20f0abfcc983431eb9692381d094c8a" alt="Selfie wearing the published Headspin Tiara Snapchat lens: a pink and black heart-shaped tiara with a glowing ring, floating above the forehead" loading="lazy" style="border-radius:22px;object-fit:cover;width:350px;height:400px">
+      </div>
+    </div>
+
+    <div class="pg-sec"><h2>Why write it down</h2><div class="body">
+      <p>I learned Lens Studio by opening it and poking around, which meant re-learning the same panel layouts and component names every time I came back after a break. So I started keeping notes as I went: not a polished tutorial written after the fact, but a working reference built alongside my first real lens, with screenshots taken mid-build rather than staged for an audience.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>The console</h2><div class="body">
+      <p>Lens Studio's interface is a set of docked panels. The <strong>Object panel</strong> holds the scene hierarchy, where every effect gets added through its "+" search; the <strong>Resources panel</strong> holds imported images, textures and materials; the <strong>Scene</strong> and <strong>Inspector panels</strong> show the 3D view and the selected object's properties; the <strong>Preview panel</strong> runs the lens live against a webcam or a built-in face; and the <strong>Logger</strong> prints build and runtime errors. Almost everything else in the guide is a variation on: search a component in the Object panel, configure it in the Inspector, check it in Preview.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Building the tiara</h2><div class="body">
+      <p>The Headspin Tiara started as a flat PNG: a heart-shaped crown I sourced as a transparent-background image and imported into the Resources panel. Adding it to a face is a <strong>Face Image</strong> component (Object panel → "+" → "face" → Face Image), with the imported crown dropped into its texture slot in place of the default.</p>
+      <p>From there, the Inspector's <strong>Transform</strong> section does the fitting: uniform scale to size the crown correctly against a head, and a <strong>Head Binding</strong> component to attach it to the forehead point so it tracks with the wearer's movement rather than sitting fixed in frame. I could also drag the bounding box directly in the Scene view, checking the fit live against the face in Preview.</p>
+      <p>Getting it to work for two people at once meant duplicating the Head Binding component and changing its <strong>Face Index</strong> from 0 to 1, so the second binding tracks the second detected face instead of re-applying the first.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>Finishing touches</h2><div class="body">
+      <ul class="pts">
+        <li><b>Color correction</b> to adjust brightness, saturation and white balance so the crown's colors sit naturally against the camera feed rather than looking pasted on.</li>
+        <li><b>Face Retouch</b>, Lens Studio's skin-smoothing and feature-adjustment component, used sparingly so the face still reads as a face.</li>
+        <li><b>Noise and an Analog TV post-effect</b> to add a deliberate grainy, vintage texture over the whole lens.</li>
+        <li><b>A swapped-in background</b>, using a free stock photo and Lens Studio's portrait background segmentation (an orthographic camera reading a segmentation texture) to separate the person from their real background and composite in a new one.</li>
+      </ul>
+    </div></div>
+
+    <div class="pg-sec"><h2>Publishing</h2><div class="body">
+      <p>Submitting a lens needs a name under 20 characters, a logo and a short video preview, plus metadata Snapchat uses to route and surface it: an <strong>Organization</strong> (a username is fine for an individual creator), a <strong>Folder Type</strong> (Camera, World, Face or Interactive), a primary and optional secondary <strong>Category</strong>, and searchable <strong>Tags</strong> and <strong>Scan Triggers</strong>.</p>
+      <p>Visibility is a separate, deliberate choice: <strong>Public</strong> lenses are discoverable Snapchat-wide; <strong>Hidden</strong> ones work and stay live but only reach people with the direct link or snapcode; <strong>Do Not Publish</strong> keeps a lens in Lens Studio for testing without going live at all; and <strong>Offline</strong> keeps it entirely local to the device, never touching Snapchat's servers. Everything submitted is tracked afterward from the My Lenses portal.</p>
+    </div></div>
+
+    <div class="pg-sec"><h2>The result</h2><div class="body">
+      <p>The guide's own worked example is a real, published lens: the <strong>Headspin Tiara</strong>, live on Snapchat at <a href="https://t.snapchat.com/ve7v3jAI" target="_blank" rel="noopener">t.snapchat.com/ve7v3jAI</a>. The full notes are public on Notion for anyone starting where I started.</p>
+    </div></div>
+
+    <a class="nextp" href="#work"><div><span class="mono">Back to work</span><b>Case studies &amp; projects</b></div><span class="go"><i>→</i></span></a>
+  </div>
+</article>
+
+
+<footer>
+  <div class="wrap mono"><span>© 2026 Ananya Chandraker</span><span>Designed &amp; coded by me · Dublin</span></div>
+</footer>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=id=>document.getElementById(id);
+
+  /* ---------- router ---------- */
+  const home=$('home'); const pages=[...document.querySelectorAll('.page')];
+  function route(){
+    const h=location.hash.slice(1);
+    const pg=h && $('p-'+h);
+    if(pg){ home.hidden=true; pages.forEach(p=>p.hidden=p!==pg); window.scrollTo(0,0); }
+    else { pages.forEach(p=>p.hidden=true); const was=home.hidden; home.hidden=false; if(was) size();
+      if(h){ const el=$(h); if(el) requestAnimationFrame(()=>el.scrollIntoView()); } }
+  }
+  addEventListener('hashchange', route);
+
+  /* ---------- adaptive hero ---------- */
+  const hero=document.querySelector('.hero'), cv=$('bio'), ctx=cv.getContext('2d'), heroFoot=document.querySelector('.hero-foot');
+  let W=0,H=0,floorY=0; const dpr=Math.min(devicePixelRatio||1,2);
+  function size(){ const r=hero.getBoundingClientRect(); if(!r.width) return; W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const fr=heroFoot.getBoundingClientRect(); floorY=Math.min(fr.bottom-r.top+64, H-14); }
+  size(); addEventListener('resize', size);
+  let energy=0,target=0,lx=null,ly=null,lt=0,mx=-999,my=-999;
+  addEventListener('pointermove', e=>{ const now=performance.now(); if(lx!==null){ const d=Math.hypot(e.clientX-lx,e.clientY-ly), dt=Math.max(16,now-lt); target=Math.min(1,target+(d/dt)*0.045);} lx=e.clientX; ly=e.clientY; lt=now; const r=hero.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top; }, {passive:true});
+  let lastScroll=scrollY; addEventListener('scroll', ()=>{ target=Math.min(1,target+Math.abs(scrollY-lastScroll)*0.0015); lastScroll=scrollY; }, {passive:true});
+  const rPace=$('r-pace'), rState=$('r-state'), rUi=$('r-ui'), rMeter=$('r-meter'); let high=false, phase=0;
+  function beat(p){ const q=((p%1)+1)%1; if(q<.04) return Math.sin(q/.04*Math.PI)*.15; if(q>.1&&q<.13) return -.25; if(q>=.13&&q<.16) return 1; if(q>=.16&&q<.19) return -.4; if(q>.3&&q<.42) return Math.sin((q-.3)/.12*Math.PI)*.28; return 0; }
+  function frame(now){
+    target*=0.965; energy+=(target-energy)*0.08;
+    const bpm=58+energy*62; document.documentElement.style.setProperty('--beat',(60/bpm).toFixed(2)+'s'); phase+=(bpm/60)*0.016;
+    if(!home.hidden && W){
+      ctx.clearRect(0,0,W,H); const baseY=floorY||H*0.9;
+      const amp=14+energy*28;
+      const pts=[];
+      for(let x=0;x<=W;x+=4){ const p=(x/W)*3.2-phase; let y=baseY-beat(p)*amp; y+=Math.sin(x*0.012+now*0.0006)*(2+energy*3);
+        const dx=x-mx, dy=baseY-my, dd=dx*dx+dy*dy; if(dd<22000) y+=(dy>0?-1:1)*(22000-dd)/22000*14;
+        pts.push([x,y]); }
+      const hue=`rgb(${155+energy*50|0},${107+energy*70|0},255)`;
+      const hueSoft=`rgb(${120+energy*40|0},${80+energy*50|0},230)`;
+
+      /* soft ambient fill under the curve */
+      ctx.beginPath(); pts.forEach(([x,y],i)=> i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));
+      ctx.lineTo(W,baseY+36); ctx.lineTo(0,baseY+36); ctx.closePath();
+      const fillGrad=ctx.createLinearGradient(0,baseY-amp-18,0,baseY+36);
+      fillGrad.addColorStop(0,`rgba(${155+energy*50|0},${107+energy*70|0},255,${(0.1+energy*0.08).toFixed(2)})`);
+      fillGrad.addColorStop(1,'rgba(155,107,255,0)');
+      ctx.fillStyle=fillGrad; ctx.fill();
+
+      /* the pulse line: a single crisp stroke, no glow buildup */
+      const lineGrad=ctx.createLinearGradient(0,0,W,0);
+      lineGrad.addColorStop(0,hueSoft); lineGrad.addColorStop(.5,hue); lineGrad.addColorStop(1,hueSoft);
+      ctx.beginPath(); pts.forEach(([x,y],i)=> i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));
+      ctx.lineWidth=1.8; ctx.strokeStyle=lineGrad;
+      ctx.stroke();
+
+      const [tx,ty]=pts[pts.length-1];
+      const pr=3+Math.max(0,beat((W/W)*3.2-phase))*4.5+energy*2;
+      ctx.beginPath(); ctx.arc(tx,ty,pr,0,Math.PI*2);
+      ctx.fillStyle=hue; ctx.shadowColor=hue; ctx.shadowBlur=6+energy*5; ctx.fill(); ctx.shadowBlur=0;
+      rPace.textContent=energy.toFixed(2)+' · '+Math.round(bpm)+' bpm';
+      rMeter.style.width=Math.min(100,energy*100).toFixed(0)+'%';
+      const nh=energy>.45; if(nh!==high){ high=nh; hero.classList.toggle('load-high',high); rState.textContent=high?'high':'calm'; rState.className=high?'state-high':''; rUi.textContent=high?'reduced':'full'; }
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- reveal ---------- */
+  const rv=$('reveal'), dcRange=$('dc-range');
+  dcRange.addEventListener('input',e=>{ rv.style.setProperty('--split',e.target.value+'%'); stopSweep(); });
+  let sweepId=null;
+  function stopSweep(){ if(sweepId){ cancelAnimationFrame(sweepId); sweepId=null; } }
+  function startSweep(){
+    if(reduce) return;
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting && !sweepId){
+          const t0=performance.now();
+          const tick=now=>{
+            const t=((now-t0)/4200)%1;
+            const eased=(Math.sin(t*Math.PI*2-Math.PI/2)+1)/2;
+            const v=10+eased*80;
+            rv.style.setProperty('--split',v.toFixed(1)+'%');
+            dcRange.value=v.toFixed(0);
+            sweepId=requestAnimationFrame(tick);
+          };
+          sweepId=requestAnimationFrame(tick);
+        } else if(!en.isIntersecting){ stopSweep(); }
+      });
+    },{threshold:.4});
+    io.observe(rv);
+    ['pointerdown','touchstart'].forEach(ev=>rv.addEventListener(ev,stopSweep,{once:true}));
+  }
+  startSweep();
+
+  /* ---------- heuristic versions cycle ---------- */
+  const hvTitles=['ANALYSE','PRIORITISE','VALIDATE']; let hv=0;
+  function setHv(i){ [1,2,3].forEach(k=>{ $('hv-'+k).setAttribute('opacity',k===i+1?1:0); $('hv-t'+k).setAttribute('fill',k===i+1?'#3A2A66':'#1B1726'); }); $('hv-title').textContent=hvTitles[i]; }
+  setHv(0); if(!reduce) setInterval(()=>{ hv=(hv+1)%3; setHv(hv); },2800);
+
+  /* ---------- carerhythm cycle ---------- */
+  const crStates=[['#6FA8FF','CONNECTION IS FADING'],['#F3C77A','RHYTHMS ARE HEALTHY'],['#FF9A5A','SOMETHING HAS GONE TOO QUIET']]; let ci=1;
+  function setCr(i){ document.querySelectorAll('.cr-glow,.cr-core').forEach(el=>el.setAttribute('fill',crStates[i][0])); document.querySelectorAll('.cr-lbl').forEach(el=>el.textContent=crStates[i][1]); document.querySelectorAll('[data-cr]').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.cr===i))); }
+  let crTimer = reduce?null:setInterval(()=>{ ci=(ci+1)%3; setCr(ci); },2600);
+  document.querySelectorAll('[data-cr]').forEach(b=>b.addEventListener('click',()=>{ clearInterval(crTimer); ci=+b.dataset.cr; setCr(ci); }));
+
+  /* ---------- HRV HUD ---------- */
+  const hud=$('hud'), hudLabel=$('hud-label'), poly=$('hrv'); let hudHigh=false; const h0=performance.now();
+  function hrvBeat(p){ const q=((p%1)+1)%1; if(q<.04) return Math.sin(q/.04*Math.PI)*.15; if(q>.1&&q<.13) return -.25; if(q>=.13&&q<.16) return 1; if(q>=.16&&q<.19) return -.4; if(q>.3&&q<.42) return Math.sin((q-.3)/.12*Math.PI)*.28; return 0; }
+  function hudTick(now){ if(hud && !hud.closest('[hidden]')){ const isHigh=((now-h0)/5200)%1>.5;
+      if(isHigh!==hudHigh){ hudHigh=isHigh; hud.classList.toggle('high',isHigh); hudLabel.textContent=isHigh?'ADAPTED STATE':'BASELINE STATE'; }
+      const amp=isHigh?20:13, speed=isHigh?0.0009:0.0006;
+      let pts=[]; for(let x=40;x<=960;x+=4){ const k=(x-40)/920; const p=k*6.4-now*speed; const y=410-hrvBeat(p)*amp; pts.push(x+','+y.toFixed(1)); }
+      poly.setAttribute('points',pts.join(' ')); }
+    if(!reduce) requestAnimationFrame(hudTick); }
+  if(hud) requestAnimationFrame(hudTick);
+
+  /* ---------- cursor ---------- */
+  const cur=document.querySelector('.cur');
+  if(matchMedia('(hover:hover)').matches && !reduce){ let cx=0,cy=0,tx=0,ty=0;
+    addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; cur.classList.add('on'); },{passive:true});
+    document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+    document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.reveal,summary')));
+    (function loop(){ cx+=(tx-cx)*.2; cy+=(ty-cy)*.2; cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })(); }
+
+  /* ---------- skills constellation ---------- */
+  const skWrap = $('skillsDiagram');
+  if(skWrap){
+    const groups = [...skWrap.querySelectorAll('.sk-group')];
+    const pills = [...skWrap.querySelectorAll('.sk-pill')];
+    function setActive(cat){
+      if(!cat){ skWrap.classList.remove('active'); groups.forEach(g=>g.classList.remove('is-active')); pills.forEach(p=>p.classList.remove('is-on')); return; }
+      skWrap.classList.add('active');
+      groups.forEach(g=>g.classList.toggle('is-active', g.dataset.cat===cat));
+      pills.forEach(p=>p.classList.toggle('is-on', p.dataset.cat===cat));
+    }
+    let current = null;
+    function toggle(cat){ current = (current===cat) ? null : cat; setActive(current); }
+    groups.forEach(g=>{
+      const hub = g.querySelector('.sk-hub');
+      hub.addEventListener('click', ()=>toggle(g.dataset.cat));
+      hub.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(g.dataset.cat); } });
+    });
+    pills.forEach(p=>p.addEventListener('click', ()=>toggle(p.dataset.cat)));
+  }
+
+  /* ---------- CV downloads ---------- */
+  const CV_SRC={ design:{url:'/_blob/c08dd8f842882ae9b576d71a053db63c', filename:'Ananya Chandraker - CV (Design Role).pdf'}, research:{url:'/_blob/0893d940d5af56ba5ce631d232e41f6b', filename:'Ananya Chandraker - CV (Research Role).pdf'} };
+  let downloadsApi=null; let downloadsReady=(async()=>{ try{ downloadsApi = (window.claude && typeof window.claude.use==='function') ? await window.claude.use('downloads') : null; }catch(e){ downloadsApi=null; } return downloadsApi; })();
+  document.querySelectorAll('.cv-menu').forEach(menu=>{
+    document.addEventListener('click', e=>{ if(menu.hasAttribute('open') && !menu.contains(e.target)) menu.removeAttribute('open'); });
+  });
+  document.querySelectorAll('.cv-dl').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const src=CV_SRC[btn.dataset.cv]; if(!src) return;
+      const parentMenu=btn.closest('.cv-menu'); const tagEl=btn.querySelector('.tag'); const tagWas=tagEl?tagEl.textContent:'';
+      btn.disabled=true; if(tagEl) tagEl.textContent='...';
+      try{
+        const dl = downloadsApi || await downloadsReady;
+        if(!dl){ if(tagEl) tagEl.textContent='Unavailable here'; return; }
+        const res = await fetch(src.url);
+        if(!res.ok) throw new Error('fetch failed: '+res.status);
+        const blob = await res.blob();
+        await dl.save({ filename: src.filename, data: blob });
+      }catch(err){
+        if(tagEl) tagEl.textContent = (err && err.code==='declined') ? 'Cancelled' : 'Try again';
+      }finally{
+        btn.disabled=false;
+        setTimeout(()=>{ if(tagEl) tagEl.textContent=tagWas||'PDF'; }, 2200);
+        if(parentMenu) parentMenu.removeAttribute('open');
+      }
+    });
+  });
+
+  /* ---------- copy ---------- */
+  const mail=$('mail'), copied=$('copied');
+  $('copy').addEventListener('click',()=>{ const done=()=>{ copied.textContent='Copied'; setTimeout(()=>copied.textContent='',2000); };
+    const fb=()=>{ const s=getSelection(), r=document.createRange(); r.selectNodeContents(mail); s.removeAllRanges(); s.addRange(r); copied.textContent='Selected, press Ctrl/Cmd+C'; };
+    try{ navigator.clipboard.writeText(mail.textContent.trim()).then(done,fb); }catch(e){ fb(); } });
+
+  route();
+})();
+</script>
+
+</body></html>
