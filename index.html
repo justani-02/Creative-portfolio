@@ -105,6 +105,8 @@ section{padding-block:clamp(72px,11vw,140px)}
 .sec-head p{margin:0;color:var(--mute);max-width:40ch}
 .label{color:var(--violet);margin-bottom:18px;display:block}
 .sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(64px,9vw,110px) 0 28px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sub-head.sub-head-lead h3{font-size:clamp(34px,5.4vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:700}
+.sub-head-lead{align-items:end;border-bottom:none}
 .sub-head-tight{margin-top:clamp(32px,4vw,48px)}
 .sub-head-side{margin:40px 0 16px;padding-bottom:0;border-bottom:none}
 .sub-head-side h3{font-size:22px}
@@ -429,6 +431,9 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
 .nextp:hover{border-color:var(--violet)}
 .nextp .mono{color:var(--mute)}
 .nextp b{display:block;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin-top:6px}
+.nextp-pair{display:flex;gap:20px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px)}
+.nextp-pair .nextp{flex:1 1 240px;margin-top:0}
+@media (max-width:620px){.nextp-pair{flex-direction:column}}
 @media (max-width:760px){.pg-sec{grid-template-columns:1fr;gap:12px}.pg-visual{aspect-ratio:4/3}}
 
 /* anims */
@@ -560,9 +565,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
 
 <section id="work" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Case <span class="serif">studies</span></h2>
-    </div>
+    <div class="sub-head sub-head-lead" style="margin-top:0"><h3>Case <span class="serif" style="color:var(--violet-hi)">studies</span></h3><span class="mono">Deep dives &amp; research-backed work</span></div>
 
     <div>
     <a class="case flip" href="#hrv">
@@ -790,8 +793,8 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
 
     <div class="sub-head"><h3>Other work</h3><span class="mono">Smaller builds &amp; campaigns</span></div>
     <div class="mini-grid">
-      <a class="mini" href="#beyond1life" style="text-decoration:none;color:inherit"><span class="mono">Web platform · BTech</span><h4>Beyond 1 Life</h4><p>An open-source blood and organ donation system that matches donors to patients and coordinates scheduling, transport and storage across organisations.</p><div class="tools"><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div></a>
-      <a class="mini" href="#lensstudio" style="text-decoration:none;color:inherit"><span class="mono">AR · Documentation</span><h4>Lens Studio Beginners' Guide</h4><p>A from-scratch Notion guide to building Snapchat AR lenses, written while building my own published lens: the Headspin Tiara.</p><div class="tools"><span class="chip">Lens Studio</span><span class="chip">AR</span><span class="chip">Notion</span></div></a>
+      <a class="mini" href="#beyond1life" style="text-decoration:none;color:inherit"><span class="mono">Web platform · BTech</span><h4>Beyond 1 Life</h4><p>An open-source blood and organ donation system that matches donors to patients and coordinates scheduling, transport and storage across organisations.</p><div class="tools"><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div><span class="go" style="margin-top:10px;font-size:13px">View case study <i style="width:26px;height:26px">→</i></span></a>
+      <a class="mini" href="#lensstudio" style="text-decoration:none;color:inherit"><span class="mono">AR · Documentation</span><h4>Lens Studio Beginners' Guide</h4><p>A from-scratch Notion guide to building Snapchat AR lenses, written while building my own published lens: the Headspin Tiara.</p><div class="tools"><span class="chip">Lens Studio</span><span class="chip">AR</span><span class="chip">Notion</span></div><span class="go" style="margin-top:10px;font-size:13px">View case study <i style="width:26px;height:26px">→</i></span></a>
       <div class="mini"><span class="mono">Visual campaign</span><h4>Sexual Harassment Awareness</h4><p>A three-part visual narrative using colour psychology and abstract portraiture to show trauma's lasting impact.</p><div class="mini-trio" aria-label="Before, during, after"><figure><img src="assets/05cc0ff7df14484498741fa329118c70.png" alt="Before: a half-shadowed abstract portrait in cool blue and warm pink tones, eyes closed, a hand resting against the face"><figcaption>Before</figcaption></figure><figure><img src="assets/b5b47fbf2381155b78b4d9e2ee56710b.png" alt="During: a fragmented abstract portrait in clashing teal, coral and yellow, overwhelmed by a looming hand"><figcaption>During</figcaption></figure><figure><img src="assets/beef2356791e896f1be47c810e384c14.png" alt="After: a direct forward-facing portrait in muted, fractured colour patches, eyes open and steady"><figcaption>After</figcaption></figure></div></div>
     </div>
   </div>
@@ -1239,7 +1242,10 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       <p>The engine runs on a <strong>secure multi-user architecture</strong> with authentication, per-user data isolation and row-level security, so each team's audits, tasks and KPIs stay theirs.</p>
     </div></div>
 
-    <a class="nextp" href="#carerhythm"><div><span class="mono">Next project</span><b>CareRhythm</b></div><span class="go"><i>→</i></span></a>
+    <div class="nextp-pair">
+      <a class="nextp" href="#top"><div><span class="mono">← Back</span><b>Home</b></div><span class="go"><i>←</i></span></a>
+      <a class="nextp" href="#carerhythm"><div><span class="mono">Continue to</span><b>Featured projects</b></div><span class="go"><i>→</i></span></a>
+    </div>
   </div>
 </article>
 
@@ -1417,7 +1423,10 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       </ul>
     </div></div>
 
-    <a class="nextp" href="#hrv"><div><span class="mono">Next: research</span><b>Adaptive Mixed Reality Interface</b></div><span class="go"><i>→</i></span></a>
+    <div class="nextp-pair">
+      <a class="nextp" href="#top"><div><span class="mono">← Back</span><b>Home</b></div><span class="go"><i>←</i></span></a>
+      <a class="nextp" href="#beyond1life"><div><span class="mono">Continue to</span><b>Other work</b></div><span class="go"><i>→</i></span></a>
+    </div>
   </div>
 </article>
 
@@ -1477,7 +1486,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       </div>
     </div></div>
 
-    <a class="nextp" href="#youtube"><div><span class="mono">Next: research</span><b>Platform Algorithm Audit: YouTube "Apartment Hunting"</b></div><span class="go"><i>→</i></span></a>
+    <a class="nextp" href="#aed"><div><span class="mono">Next case study</span><b>Getting bystanders to a defibrillator, fast</b></div><span class="go"><i>→</i></span></a>
   </div>
 </article>
 
@@ -1596,7 +1605,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       <p>Alongside the accepted traffic model, I prototyped an extended version that adds a parallel <strong>medical-emergency pipeline</strong>: encoding ambulance type, severity and location, then fusing it with the traffic embeddings through a second cross-attention step to additionally output a <strong>Priority Score</strong> and a discrete <strong>Congestion Level</strong>, so the system could flag which congested segments matter most to an active emergency, not just which are busiest. That version is still a working prototype rather than part of the published, evaluated model above, and it's the direction I'd take this next.</p>
     </div></div>
 
-    <a class="nextp" href="#aed"><div><span class="mono">Back to case studies</span><b>AED Wayfinding System</b></div><span class="go"><i>→</i></span></a>
+    <a class="nextp" href="#top" style="justify-content:center;text-align:center"><div><span class="mono">← Back</span><b>Home</b></div><span class="go"><i>←</i></span></a>
   </div>
 </article>
 
@@ -1696,7 +1705,10 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       <p>The guide's own worked example is a real, published lens: the <strong>Headspin Tiara</strong>, live on Snapchat at <a href="https://t.snapchat.com/ve7v3jAI" target="_blank" rel="noopener">t.snapchat.com/ve7v3jAI</a>. The full notes are public on Notion for anyone starting where I started.</p>
     </div></div>
 
-    <a class="nextp" href="#work"><div><span class="mono">Back to work</span><b>Case studies &amp; projects</b></div><span class="go"><i>→</i></span></a>
+    <div class="nextp-pair">
+      <a class="nextp" href="#top"><div><span class="mono">← Back</span><b>Home</b></div><span class="go"><i>←</i></span></a>
+      <a class="nextp" href="#youtube"><div><span class="mono">Continue to</span><b>Research &amp; publications</b></div><span class="go"><i>→</i></span></a>
+    </div>
   </div>
 </article>
 
