@@ -45,6 +45,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 .hero{position:relative;padding-block:clamp(28px,4.5vw,56px) clamp(96px,12vw,150px);isolation:isolate}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .hero .eyebrow{color:var(--mute);display:flex;flex-wrap:wrap;gap:10px 32px;margin-bottom:28px}
+.hero .eyebrow.mono{font-size:13px;color:var(--text);text-transform:none;letter-spacing:.01em;word-spacing:-.1em}
 .hero .eyebrow b{color:var(--violet-hi);font-weight:500}
 .hero .eyebrow .chip{padding:5px 14px;border:1px solid color-mix(in srgb,var(--violet) 45%,var(--line));border-radius:999px;color:var(--violet-hi);font-size:12px;letter-spacing:.02em;background:color-mix(in srgb,var(--violet) 10%,transparent)}
 .hero h1{margin:0;font-weight:750;font-size:clamp(44px,8.6vw,128px);line-height:.9;letter-spacing:-.045em;text-wrap:balance}
@@ -105,12 +106,10 @@ section{padding-block:clamp(72px,11vw,140px)}
 .sec-head p{margin:0;color:var(--mute);max-width:40ch}
 .label{color:var(--violet);margin-bottom:18px;display:block}
 .sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(64px,9vw,110px) 0 28px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.sub-head.sub-head-lead h3{font-size:clamp(34px,5.4vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:700}
-.sub-head-lead{align-items:end;border-bottom:none}
 .sub-head-tight{margin-top:clamp(32px,4vw,48px)}
 .sub-head-side{margin:40px 0 16px;padding-bottom:0;border-bottom:none}
 .sub-head-side h3{font-size:22px}
-.sub-head h3{margin:0;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.03em;font-weight:650}
+.sub-head h3{margin:0;font-size:clamp(34px,5.4vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:700}
 .sub-head span{color:var(--mute)}
 
 /* hybrid reveal */
@@ -149,6 +148,7 @@ pre.snippet{margin:0;flex:1;font-family:var(--mono);font-size:clamp(10.5px,1.25v
 
 /* case rows */
 .case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,64px);border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.case:first-child{border-top:none}
 .case:last-child{border-bottom:1px solid var(--line)}
 .case.flip .visual{order:2}
 .visual{position:relative;border-radius:20px;overflow:hidden;background:var(--deck);border:1px solid var(--line);aspect-ratio:5/4;max-width:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s}
@@ -168,6 +168,7 @@ pre.snippet{margin:0;flex:1;font-family:var(--mono);font-size:clamp(10.5px,1.25v
 .facts dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .go{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--violet-hi)}
 .go i{width:34px;height:34px;border-radius:50%;border:1px solid var(--violet);display:grid;place-items:center;font-style:normal;transition:transform .3s, background .3s}
+.go-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px;margin-top:8px}
 .case:hover .go i,.feat:hover .go i{transform:translateX(4px);background:var(--violet);color:#0C0A12}
 @media (max-width:860px){.case{grid-template-columns:1fr}.case.flip .visual{order:0}}
 
@@ -484,7 +485,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
 <header class="hero" id="top">
   <canvas id="bio" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow mono dim"><span>MSc HCI, UCD · BTech IT</span></div>
+    <div class="eyebrow mono dim"><span>MSc HCI, UCD · BTech IT, MUJ</span></div>
     <h1><span class="line"><span>Product Designer</span></span><span class="line"><span><span class="amp">&amp;</span>UX Researcher</span></span></h1>
     <p class="tag">who designs with code.</p>
     <div class="hero-foot">
@@ -565,7 +566,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
 
 <section id="work" style="padding-top:0">
   <div class="wrap">
-    <div class="sub-head sub-head-lead" style="margin-top:0"><h3>Case <span class="serif" style="color:var(--violet-hi)">studies</span></h3><span class="mono">Deep dives &amp; research-backed work</span></div>
+    <div class="sub-head" style="margin-top:0"><h3>Case <span class="serif" style="color:var(--violet-hi)">studies</span></h3><span class="mono">Deep dives &amp; research-backed work</span></div>
 
     <div>
     <a class="case flip" href="#hrv">
@@ -601,7 +602,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       </div>
       <div>
         <div class="case-meta"><span class="chip hot">Mixed reality · Research</span><span class="chip">UCD Virtual Reality Lab</span><span class="chip">Under review · CHI 2027</span></div>
-        <h3>An MR interface that adapts to you</h3>
+        <h3>An interface that adapts to how you feel</h3>
         <p class="lede">A physiologically adaptive mixed reality interface, under conference review. Details are embargoed until that process is finished.</p>
         <span class="go">Details on request <i>→</i></span>
       </div>
@@ -650,7 +651,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       </div>
       <div>
         <div class="case-meta"><span class="chip hot">Product design · Mobile</span><span class="chip">CHI Student Design Competition</span><span class="chip">Sept–Dec 2025</span></div>
-        <h3>Cooki: meal decisions for tired students</h3>
+        <h3>Cooki: fewer decisions, better dinners.</h3>
         <p class="lede">A constraint-first meal decision tool for students in shared kitchens, grounded in a 37-person survey, a diary study and a competitive analysis of three existing apps.</p>
         <dl class="facts"><div><dt>Survey</dt><dd>37 respondents</dd></div><div><dt>Tested with</dt><dd>6 students</dd></div><div><dt>Key idea</dt><dd>3 cooking modes</dd></div></dl>
         <span class="go">Read case study <i>→</i></span>
@@ -704,11 +705,11 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       </div>
       <div>
         <div class="case-meta"><span class="chip hot">AI tool · Independent</span><span class="chip">Mar 2026–present</span></div>
-        <h3>An AI heuristic evaluator that checks its own advice</h3>
+        <h3>A heuristic evaluator that checks its own advice.</h3>
         <p class="lede">Scrapes a site, evaluates it against Nielsen's heuristics, then goes further: it prioritises fixes and tracks whether they actually worked.</p>
         <dl class="facts"><div><dt>Built with</dt><dd>Lovable · Firecrawl</dd></div><div><dt>Security</dt><dd>Row-level isolation</dd></div></dl>
-        <span class="go">Read case study <i>→</i></span>
-        <span class="go" style="margin-top:8px" onclick="event.stopPropagation();event.preventDefault();window.open('https://ux-heuristic-evaluation.lovable.app/','_blank','noopener')">Live demo <i>↗</i></span>
+        <div class="go-row"><span class="go">Read case study <i>→</i></span>
+        <span class="go" onclick="event.stopPropagation();event.preventDefault();window.open('https://ux-heuristic-evaluation.lovable.app/','_blank','noopener')">Live demo <i>↗</i></span></div>
       </div>
     </a>
     </div>
@@ -810,7 +811,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
     <div class="r-feature" style="margin-bottom:18px">
       <a class="r-card" href="#hrv">
         <div class="top"><span class="mono" style="color:var(--violet)">UCD VR Lab · 2025–present</span><span class="st prog">Under review · CHI 2027</span></div>
-        <h4>An MR interface that adapts itself under load</h4>
+        <h4>An interface that adapts to how you feel</h4>
         <p>A physiologically adaptive mixed reality interface, under conference review. Details are embargoed until that process is finished.</p>
         <span class="go">Details on request <i>→</i></span>
       </a>
@@ -1109,7 +1110,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       <blockquote class="quote">The throughline across my individual contribution here, the theme merge, the interviews, the diagram rebuild, is the same instinct: check the thing again before you trust it. Research that's honest about its limits reads as more credible, not less. That's the standard I want to hold my own work to as a professional.</blockquote>
     </div></div>
 
-    <a class="nextp" href="#cooki"><div><span class="mono">Next case study</span><b>Cooki: meal decisions for tired students</b></div><span class="go"><i>→</i></span></a>
+    <a class="nextp" href="#cooki"><div><span class="mono">Next case study</span><b>Cooki: fewer decisions, better dinners.</b></div><span class="go"><i>→</i></span></a>
   </div>
 </article>
 
@@ -1195,7 +1196,7 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       </div>
     </div></div>
 
-    <a class="nextp" href="#heuristic"><div><span class="mono">Next case study</span><b>AI UX Heuristic Evaluation Engine</b></div><span class="go"><i>→</i></span></a>
+    <a class="nextp" href="#heuristic"><div><span class="mono">Next case study</span><b>A heuristic evaluator that checks its own advice.</b></div><span class="go"><i>→</i></span></a>
   </div>
 </article>
 
@@ -1486,7 +1487,10 @@ blockquote.quote{margin:0;padding:20px 24px;border-left:2px solid var(--violet);
       </div>
     </div></div>
 
-    <a class="nextp" href="#aed"><div><span class="mono">Next case study</span><b>Getting bystanders to a defibrillator, fast</b></div><span class="go"><i>→</i></span></a>
+    <div class="nextp-pair">
+      <a class="nextp" href="#aed"><div><span class="mono">Continue case studies</span><b>Getting bystanders to a defibrillator, fast</b></div><span class="go"><i>→</i></span></a>
+      <a class="nextp" href="#youtube"><div><span class="mono">Continue research &amp; publications</span><b>What YouTube shows you when you search "apartment hunting"</b></div><span class="go"><i>→</i></span></a>
+    </div>
   </div>
 </article>
 
